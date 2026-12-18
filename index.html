@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baby Shower · Sangeet &amp; Ankush</title>
+<meta name="description" content="Join us in celebrating the upcoming arrival of our little one! Wednesday, 6th January 2027 · 3 PM · Clubhouse Cafe">
+<meta property="og:title" content="You're invited · Sangeet & Ankush's Baby Shower">
+<meta property="og:description" content="Wednesday, 6th January 2027 · 3 PM · Clubhouse Cafe">
+<meta property="og:image" content="assets/invite-card.jpg">
+<meta name="theme-color" content="#cfe6e3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f8f1e4;
+    --paper-2:#f3e9d7;
+    --ink:#2f6268;          /* deep sea teal for text */
+    --ink-soft:#4f7f83;
+    --aqua:#a8d2cf;
+    --aqua-2:#cfe6e3;
+    --foam:#e9f4f1;
+    --gold:#c3a066;
+    --gold-soft:#dcc59a;
+    --pearl:#fbf7ef;
+    --col:560px;
+    --script:"Great Vibes", cursive;
+    --serif:"Cormorant Garamond", Georgia, serif;
+    --caps:"Cinzel", "Cormorant Garamond", serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:var(--serif);color:var(--ink);font-size:19px;line-height:1.5;
+    background:
+      radial-gradient(1200px 600px at 10% 0%, #d8ece8 0%, transparent 60%),
+      radial-gradient(900px 700px at 100% 40%, #cfe5e2 0%, transparent 60%),
+      radial-gradient(1000px 800px at 0% 100%, #d4e9e5 0%, transparent 60%),
+      linear-gradient(180deg,#e6f2ef,#d9ebe7);
+    min-height:100vh;overflow-x:hidden;
+  }
+  body.locked{overflow:hidden;height:100svh}
+  img{display:block;max-width:100%}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+  /* ---------- Artwork crops (pieces of the printed card) ---------- */
+  .crop{
+    background-image:url("assets/invite-card.jpg");background-repeat:no-repeat;
+    pointer-events:none;user-select:none;
+  }
+
+  /* ---------- Floating bubbles ---------- */
+  .bubbles{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden;opacity:.6}
+  .bubble{
+    position:absolute;bottom:-60px;border-radius:50%;
+    background:radial-gradient(circle at 32% 30%, rgba(255,255,255,.95) 0 8%, rgba(255,255,255,.35) 22%, rgba(190,225,221,.18) 55%, rgba(255,255,255,.45) 100%);
+    box-shadow:inset 0 0 6px rgba(255,255,255,.7), 0 0 8px rgba(160,205,200,.25);
+    animation:rise linear infinite;opacity:.0;
+  }
+  @keyframes rise{
+    0%{transform:translate(0,0) scale(.8);opacity:0}
+    10%{opacity:.85}
+    50%{transform:translate(18px,-55vh) scale(1)}
+    90%{opacity:.7}
+    100%{transform:translate(-14px,-110vh) scale(1.05);opacity:0}
+  }
+
+  /* ---------- Envelope intro ---------- */
+  .envelope{
+    position:fixed;inset:0;z-index:50;overflow:hidden;
+    background:
+      radial-gradient(700px 400px at 20% 10%, rgba(255,255,255,.6), transparent 70%),
+      radial-gradient(600px 500px at 90% 90%, rgba(255,255,255,.45), transparent 70%),
+      linear-gradient(180deg,#d9eeea,#bfdfd9);
+    transition:opacity 1.1s ease, visibility 0s linear 1.2s;
+  }
+  .envelope.gone{opacity:0;visibility:hidden}
+  .env-wrap{position:absolute;left:50%;top:62%;width:min(88vw,440px);aspect-ratio:1.42;transform:translate(-50%,-50%);perspective:1400px;
+    transition:transform 1.2s cubic-bezier(.3,.7,.2,1) .4s}
+  .envelope.open .env-wrap{transform:translate(-50%,-38%)}
+  .env-back{position:absolute;inset:0;border-radius:6px;background:linear-gradient(180deg,#9fcac4,#b7d9d3);box-shadow:0 24px 50px rgba(40,95,95,.28)}
+  .env-holder{position:absolute;left:5%;right:5%;bottom:4%;height:92%;overflow:hidden;z-index:2;
+    transition:height 1.5s cubic-bezier(.25,.8,.25,1) .75s}
+  .envelope.open .env-holder{height:235%}
+  .env-card{position:absolute;left:0;right:0;top:0;aspect-ratio:2/3;border-radius:4px;
+    background:url("assets/invite-card.jpg") center/cover;box-shadow:0 -4px 18px rgba(40,90,95,.18)}
+  .env-pocket{position:absolute;inset:0;z-index:3;border-radius:6px;pointer-events:none;
+    background:
+      linear-gradient(155deg,transparent 49.6%,rgba(255,255,255,.35) 50%,transparent 51.5%),
+      linear-gradient(205deg,transparent 49.6%,rgba(255,255,255,.35) 50%,transparent 51.5%),
+      linear-gradient(180deg,#d6ece8,#c4e2dc);
+    clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);
+    filter:drop-shadow(0 -2px 4px rgba(40,95,95,.15))}
+  .env-pocket::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;
+    background:linear-gradient(0deg,rgba(255,255,255,.18),transparent);clip-path:polygon(0 100%,50% 0,100% 100%)}
+  .env-flap{position:absolute;left:0;right:0;top:0;height:60%;z-index:4;transform-origin:50% 0;
+    transition:transform .9s cubic-bezier(.5,0,.3,1) .15s, z-index 0s linear .6s}
+  .env-flap::before{content:"";position:absolute;inset:0;border-radius:6px 6px 0 0;
+    background:linear-gradient(180deg,#e6f4f1,#cbe6e1);clip-path:polygon(0 0,100% 0,50% 100%)}
+  .env-flap-shadow{position:absolute;left:0;right:0;top:0;height:62%;z-index:3;pointer-events:none;
+    background:rgba(40,95,95,.12);clip-path:polygon(0 0,100% 0,50% 100%);filter:blur(3px);transition:opacity .3s}
+  .envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
+  .envelope.open .env-flap-shadow{opacity:0}
+  .seal{
+    position:absolute;left:50%;top:60%;z-index:6;width:clamp(96px,24vw,128px);aspect-ratio:1;
+    transform:translate(-50%,-50%);transition:transform .5s ease, opacity .4s ease;
+    filter:drop-shadow(0 6px 10px rgba(30,80,85,.35));
+    -webkit-tap-highlight-color:transparent;
+  }
+  .seal:hover{transform:translate(-50%,-50%) scale(1.05)}
+  .seal svg{width:100%;height:100%}
+  .envelope.open .seal{transform:translate(-50%,-50%) scale(1.35);opacity:0}
+  .seal-pulse{position:absolute;inset:-12px;border-radius:50%;border:1.5px solid rgba(255,255,255,.9);
+    animation:pulse 2.2s ease-out infinite}
+  @keyframes pulse{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+  .env-hint{position:absolute;left:0;right:0;bottom:max(30px,env(safe-area-inset-bottom));z-index:7;text-align:center;
+    font-family:var(--caps);font-size:12px;letter-spacing:.35em;color:#3f7378;transition:opacity .4s}
+  .env-to{position:absolute;left:0;right:0;top:13%;z-index:7;text-align:center;color:#2f6268;transition:opacity .4s;
+    font-family:var(--script);font-size:clamp(38px,10vw,56px);line-height:1.1}
+  .env-to small{display:block;font-family:var(--caps);font-size:11px;letter-spacing:.4em;margin-bottom:8px;color:#4f7f83}
+  .env-to .pearls{display:flex;justify-content:center;gap:7px;margin-top:14px}
+  .env-to .pearls i{width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#efe6d6 60%,#cdbb98)}
+  .env-to .pearls i:nth-child(3){width:13px;height:13px;margin-top:-2px}
+  .envelope.open .env-hint,.envelope.open .env-to{opacity:0}
+
+  /* ---------- Page column ---------- */
+  main{position:relative;z-index:2;max-width:var(--col);margin:0 auto;background:var(--paper);
+    box-shadow:0 0 60px rgba(60,120,120,.18);overflow:hidden}
+  main::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;z-index:0;
+    background:
+      radial-gradient(circle at 20% 15%, rgba(255,255,255,.7), transparent 40%),
+      radial-gradient(circle at 80% 60%, rgba(255,255,255,.5), transparent 45%),
+      repeating-radial-gradient(circle at 50% 50%, rgba(195,160,102,.025) 0 1px, transparent 1px 4px)}
+  section{position:relative;z-index:1;padding:72px 28px;text-align:center}
+
+  .script{font-family:var(--script);font-weight:400;line-height:1.1;color:var(--ink)}
+  .caps{font-family:var(--caps);letter-spacing:.32em;text-transform:uppercase;font-size:13px;color:var(--ink-soft)}
+  .title{word-spacing:.12em;font-family:var(--script);font-size:clamp(46px,11vw,60px);line-height:1.1;margin-bottom:6px}
+  .subtitle + .title{margin-top:10px}
+  .subtitle{font-family:var(--caps);letter-spacing:.3em;font-size:11.5px;color:var(--ink-soft);text-transform:uppercase}
+
+  .rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px auto;max-width:360px}
+  .rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-soft) 30%,var(--gold-soft) 70%,transparent)}
+  .shell-mini{width:40px;height:28px;flex:none}
+  .heart{width:22px;height:20px;flex:none;color:var(--ink)}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s ease, transform 1s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}.reveal.d4{transition-delay:.48s}
+
+  /* ---------- Hero ---------- */
+  .hero{min-height:100svh;padding:0;display:flex;flex-direction:column}
+  .hero .deco{position:absolute;z-index:0}
+  .deco-tl{left:0;top:0;width:31%}
+  .deco-strand{width:63.3%;aspect-ratio:1;
+    -webkit-mask-image:linear-gradient(90deg,#000 65%,transparent),linear-gradient(180deg,#000 60%,transparent);
+    -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 65%,transparent),linear-gradient(180deg,#000 60%,transparent);mask-composite:intersect}
+  .deco-shell{width:100%;aspect-ratio:300/222;-webkit-mask-image:linear-gradient(90deg,#000 76%,transparent);mask-image:linear-gradient(90deg,#000 76%,transparent)}
+  .deco-star{right:0;top:0;width:23%;aspect-ratio:235/215;
+    -webkit-mask-image:linear-gradient(270deg,#000 75%,transparent),linear-gradient(180deg,#000 75%,transparent);
+    -webkit-mask-composite:source-in;mask-image:linear-gradient(270deg,#000 75%,transparent),linear-gradient(180deg,#000 75%,transparent);mask-composite:intersect}
+  .deco-coral-l{left:0;top:34%;width:16%;aspect-ratio:165/620;
+    -webkit-mask-image:linear-gradient(90deg,#000 70%,transparent),linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent);
+    -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 70%,transparent),linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent);mask-composite:intersect}
+  .deco-coral-r{right:0;top:26%;width:13%;aspect-ratio:130/720;
+    -webkit-mask-image:linear-gradient(270deg,#000 70%,transparent),linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent);
+    -webkit-mask-composite:source-in;mask-image:linear-gradient(270deg,#000 70%,transparent),linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent);mask-composite:intersect}
+  .hero-bottom{position:relative;z-index:1;width:100%;aspect-ratio:1024/420;margin-top:auto;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%);mask-image:linear-gradient(180deg,transparent 0,#000 16%)}
+  .hero-text{position:relative;z-index:2;padding:15% 8% 0;display:flex;flex-direction:column;align-items:center}
+  .hero .invited{font-family:var(--caps);letter-spacing:.34em;font-size:clamp(12px,3.2vw,15px);color:var(--ink)}
+  .hero h1{font-family:var(--script);font-weight:400;font-size:clamp(50px,14vw,84px);line-height:1;margin:.12em 0 0;white-space:nowrap;padding:0 .1em;
+    background:linear-gradient(100deg,#2b5d63 0%,#3f7d82 40%,#7fb2ad 50%,#3f7d82 60%,#2b5d63 100%);background-size:250% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s ease-in-out infinite}
+  @keyframes sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+  .hero .lead{font-size:clamp(17px,4.6vw,21px);line-height:1.35;margin-top:4px}
+  .hero .names{white-space:nowrap;font-family:var(--script);font-size:clamp(40px,11.2vw,64px);line-height:1.05;margin:.1em 0 .05em}
+  .hero .names .amp{font-size:.8em;padding:0 .08em}
+  .facts{display:grid;grid-template-columns:1fr 1px .8fr 1px 1.2fr;align-items:start;width:100%;max-width:440px;gap:0 10px}
+  .facts::before{display:none}
+  .facts>div{display:flex;flex-direction:column;align-items:center;gap:2px}
+  .facts svg{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;margin-bottom:4px}
+  .facts span{font-size:clamp(15px,4.2vw,19px);color:var(--ink-soft)}
+  .facts b{font-weight:500;font-size:clamp(16px,4.6vw,21px);line-height:1.15;white-space:nowrap}
+  .facts sup{font-size:.6em}
+  .facts i{align-self:stretch;background:rgba(47,98,104,.35);margin:6px 0}
+  .hero .tagline{font-size:clamp(16px,4.3vw,20px);line-height:1.35}
+  .scroll-cue{position:absolute;left:50%;bottom:14px;z-index:3;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;
+    font-family:var(--caps);font-size:10px;letter-spacing:.3em;color:#fff;text-shadow:0 1px 4px rgba(30,80,85,.6)}
+  .scroll-cue span{width:1px;height:26px;background:linear-gradient(#fff,transparent);animation:drip 2s ease-in-out infinite}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ---------- Scratch reveal ---------- */
+  .scratch-wrap{user-select:none;-webkit-user-select:none;position:relative;width:min(300px,76vw);aspect-ratio:3/4;margin:30px auto 10px}
+  .scratch-frame{position:absolute;left:-26px;top:-26px;width:calc(100% + 52px);height:calc(100% + 52px);z-index:3;pointer-events:none;overflow:visible}
+  .scratch-inner{position:absolute;inset:0;border-radius:50%;overflow:hidden;
+    background:radial-gradient(ellipse at 50% 35%, #fffaf0, #f3e7d2 70%, #ead9bd);
+    box-shadow:inset 0 0 30px rgba(195,160,102,.35)}
+  .date-reveal{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+  .date-reveal .dow{font-family:var(--caps);letter-spacing:.3em;font-size:12px;color:var(--ink-soft)}
+  .date-reveal .day{font-family:var(--serif);font-weight:500;font-size:88px;line-height:.95;color:var(--ink)}
+  .date-reveal .day sup{font-size:.35em;vertical-align:top;position:relative;top:.35em;margin-left:2px}
+  .date-reveal .month{font-family:var(--script);font-size:40px;line-height:1}
+  .date-reveal .year{font-family:var(--caps);letter-spacing:.4em;font-size:14px;margin-top:4px}
+  .date-reveal .time{margin-top:10px;font-style:italic;font-size:18px;color:var(--ink-soft)}
+  #scratch{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;cursor:grab;touch-action:none;transition:opacity 1.1s ease}
+  #scratch.done{opacity:0;pointer-events:none}
+  .scratch-note{font-style:italic;color:var(--ink-soft);font-size:17px;margin-top:40px;min-height:1.5em;transition:opacity .5s}
+
+  /* ---------- Countdown ---------- */
+  .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:420px;margin:28px auto 0}
+  .cd{position:relative;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 32% 28%, #fff 0 10%, #fbf6ec 30%, #eadfcb 75%, #d9cbb1 100%);
+    box-shadow:0 6px 14px rgba(120,100,60,.18), inset -4px -6px 12px rgba(160,130,80,.18), inset 3px 4px 8px rgba(255,255,255,.9)}
+  .cd b{font-family:var(--serif);font-weight:500;font-size:clamp(26px,7.5vw,36px);line-height:1;color:var(--ink)}
+  .cd small{font-family:var(--caps);font-size:9px;letter-spacing:.2em;color:var(--ink-soft);margin-top:4px}
+  .cd-done{margin-top:20px;font-family:var(--script);font-size:34px;display:none}
+
+  /* ---------- Venue ---------- */
+  .venue-card{position:relative;margin:30px auto 0;max-width:400px;padding:34px 26px 28px;border-radius:200px 200px 18px 18px;
+    background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.35));
+    border:1px solid var(--gold-soft);box-shadow:0 10px 30px rgba(60,110,110,.12)}
+  .venue-card::before{content:"";position:absolute;inset:7px;border-radius:194px 194px 13px 13px;border:1px solid rgba(195,160,102,.35);pointer-events:none}
+  .venue-name{font-family:var(--script);font-size:46px;line-height:1.1;margin-top:8px}
+  .venue-addr{font-size:18px;color:var(--ink-soft);margin-top:6px}
+  .venue-when{margin-top:14px;font-family:var(--caps);font-size:12px;letter-spacing:.25em}
+  .btns{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 20px;border-radius:999px;text-decoration:none;
+    font-family:var(--caps);font-size:12px;letter-spacing:.22em;text-transform:uppercase;transition:transform .2s, box-shadow .2s, background .2s}
+  .btn svg{width:16px;height:16px;flex:none}
+  .btn-solid{background:linear-gradient(180deg,#3d7479,#2c6066);color:#fdf8ee;box-shadow:0 6px 16px rgba(40,90,95,.3)}
+  .btn-solid:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(40,90,95,.35)}
+  .btn-line{border:1px solid var(--ink-soft);color:var(--ink);background:rgba(255,255,255,.5)}
+  .btn-line:hover{background:#fff;transform:translateY(-2px)}
+  .cal-menu{display:none;flex-direction:column;gap:8px;margin-top:-2px}
+  .cal-menu.show{display:flex}
+  .cal-menu a,.cal-menu button{font-size:17px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--gold-soft)}
+
+  /* ---------- Schedule ---------- */
+  .timeline{position:relative;max-width:380px;margin:30px auto 0;text-align:center}
+  .t-item{position:relative;padding:22px 0}
+  .t-time{font-family:var(--serif);font-style:italic;font-size:30px}
+  .t-what{font-family:var(--caps);font-size:12.5px;letter-spacing:.28em;margin-top:2px}
+  .t-desc{color:var(--ink-soft);font-size:17px;margin-top:6px}
+  .t-pearl{width:14px;height:14px;border-radius:50%;margin:0 auto 12px;
+    background:radial-gradient(circle at 35% 30%,#fff,#efe5d3 60%,#d6c6a8);box-shadow:0 2px 4px rgba(120,100,60,.3)}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:420px;margin:26px auto 0;text-align:left}
+  .faq details{border-bottom:1px solid rgba(195,160,102,.45);padding:16px 4px}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:20px;font-weight:500}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-family:var(--serif);font-size:26px;line-height:1;color:var(--gold);transition:transform .3s}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq p{color:var(--ink-soft);margin-top:8px;font-size:18px}
+
+  /* ---------- RSVP ---------- */
+  .rsvp-card{max-width:420px;margin:28px auto 0;padding:30px 24px;border-radius:22px;text-align:left;
+    background:rgba(255,255,255,.62);border:1px solid var(--gold-soft);box-shadow:0 10px 30px rgba(60,110,110,.12)}
+  .field{margin-bottom:20px}
+  .field label.lbl{display:block;font-family:var(--caps);font-size:11px;letter-spacing:.25em;color:var(--ink-soft);margin-bottom:8px}
+  .field input[type=text],.field textarea,.field select{width:100%;font:inherit;font-size:19px;color:var(--ink);background:transparent;
+    border:0;border-bottom:1px solid rgba(47,98,104,.35);padding:6px 2px;outline:none;border-radius:0;transition:border-color .2s}
+  .field textarea{resize:vertical;min-height:70px;border:1px solid rgba(47,98,104,.25);border-radius:10px;padding:10px}
+  .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--ink)}
+  fieldset.field{border:0;padding:0;min-width:0}
+  legend.lbl{display:block;font-family:var(--caps);font-size:11px;letter-spacing:.25em;color:var(--ink-soft);margin-bottom:10px;padding:0}
+  .radio{display:flex;align-items:center;gap:12px;padding:8px 2px;cursor:pointer;font-size:19px}
+  .radio input{position:absolute;opacity:0;pointer-events:none}
+  .radio i{width:22px;height:22px;flex:none;border-radius:50%;border:1.5px solid rgba(47,98,104,.5);display:grid;place-items:center;transition:border-color .2s}
+  .radio i::after{content:"";width:12px;height:12px;border-radius:50%;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1);
+    background:radial-gradient(circle at 35% 30%,#fff,#e9dfcc 55%,#c3a066)}
+  .radio input:checked + i{border-color:var(--ink)}
+  .radio input:checked + i::after{transform:scale(1)}
+  .radio input:focus-visible + i{outline:2px solid var(--gold);outline-offset:3px}
+  .rsvp-card .btn[disabled]{opacity:.7;cursor:wait}
+  .form-err{color:#a4553f;font-size:16px;min-height:1.2em;margin:-6px 0 10px}
+  .rsvp-card .btn{width:100%}
+  .thanks{display:none;text-align:center;padding:10px 0}
+  .thanks.show{display:block}
+  .thanks .script{font-size:44px}
+  .thanks p{color:var(--ink-soft);margin-top:8px}
+  .thanks button{margin-top:16px;font-size:16px;text-decoration:underline;text-underline-offset:4px;color:var(--ink-soft)}
+
+  /* ---------- Card keepsake ---------- */
+  .keepsake img{width:min(100%,380px);margin:26px auto 0;border-radius:8px;box-shadow:0 16px 40px rgba(50,100,105,.25);transform:rotate(-1.2deg)}
+  .keepsake .btns{max-width:380px;margin:26px auto 0;flex-direction:row}
+  .keepsake .btns .btn{flex:1;padding:13px 10px;font-size:11px;letter-spacing:.18em}
+
+  /* ---------- Footer ---------- */
+  footer{position:relative;z-index:1;text-align:center;padding:40px 24px 0}
+  footer .names{font-family:var(--script);font-size:clamp(40px,11vw,56px);line-height:1.1;white-space:nowrap;word-spacing:.08em}
+  footer .with{font-style:italic;color:var(--ink-soft)}
+  .footer-art{width:calc(100% + 48px);margin:18px -24px 0;aspect-ratio:1024/420;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%);mask-image:linear-gradient(180deg,transparent 0,#000 16%)}
+
+  /* ---------- Music button ---------- */
+  .music{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:50px;height:50px;border-radius:50%;
+    background:rgba(47,98,104,.88);color:#fdf8ee;display:none;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(30,70,75,.35);backdrop-filter:blur(4px)}
+  .music.show{display:flex}
+  .music svg{width:22px;height:22px}
+  .music .bars{display:flex;gap:3px;align-items:flex-end;height:18px}
+  .music .bars i{width:3px;background:#fdf8ee;border-radius:2px;animation:eq 1s ease-in-out infinite}
+  .music .bars i:nth-child(2){animation-delay:.2s}.music .bars i:nth-child(3){animation-delay:.4s}
+  .music.off .bars i{animation:none;height:3px!important}
+  @keyframes eq{0%,100%{height:4px}50%{height:18px}}
+
+  /* pearl burst */
+  .burst{position:fixed;width:12px;height:12px;border-radius:50%;pointer-events:none;z-index:60;
+    background:radial-gradient(circle at 35% 30%,#fff,#f1e8d8 55%,#cdbb98)}
+
+  @media (min-width:600px){
+    main{margin:28px auto;border-radius:6px}
+    .hero{min-height:auto;aspect-ratio:auto}
+    .hero-text{padding-top:90px;padding-bottom:40px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body class="locked">
+
+<!-- ================= ENVELOPE ================= -->
+<div class="envelope" id="envelope" aria-label="Invitation envelope">
+  <div class="env-to"><small>A little invitation for you</small>Sangeet &amp; Ankush<div class="pearls"><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="env-wrap">
+    <div class="env-back"></div>
+    <div class="env-holder"><div class="env-card" aria-hidden="true"></div></div>
+    <div class="env-pocket"></div>
+    <div class="env-flap-shadow"></div>
+    <div class="env-flap"></div>
+    <button class="seal" id="seal" aria-label="Tap the seal to open the invitation">
+      <span class="seal-pulse"></span>
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <radialGradient id="wax" cx="38%" cy="32%" r="75%">
+            <stop offset="0" stop-color="#9fd0cb"/>
+            <stop offset=".45" stop-color="#5d9c9c"/>
+            <stop offset="1" stop-color="#2f6a6e"/>
+          </radialGradient>
+          <radialGradient id="waxIn" cx="40%" cy="35%" r="70%">
+            <stop offset="0" stop-color="#7fb8b4"/>
+            <stop offset="1" stop-color="#3a7a7c"/>
+          </radialGradient>
+        </defs>
+        <path fill="url(#wax)" d="M100 6c10 0 14 8 23 10s17-4 24 2 4 15 9 22 15 9 17 18-6 14-5 23 8 15 5 24-13 10-18 17-3 17-11 22-16-1-24 3-11 13-20 13-13-8-22-10-17 4-24-2-4-15-9-22-15-9-17-18 6-14 5-23-8-15-5-24 13-10 18-17 3-17 11-22 16 1 24-3 11-13 20-13z"/>
+        <circle cx="100" cy="100" r="62" fill="url(#waxIn)" stroke="#2d6366" stroke-opacity=".35" stroke-width="2"/>
+        <circle cx="100" cy="100" r="54" fill="none" stroke="#d9f0ec" stroke-opacity=".45" stroke-width="1.5"/>
+        <!-- scallop shell emblem -->
+        <g transform="translate(100 104)" fill="none" stroke="#e8f6f3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".92">
+          <path d="M-34 4 C-34 -26 -18 -38 0 -38 C18 -38 34 -26 34 4 C24 10 12 13 0 13 C-12 13 -24 10 -34 4Z"/>
+          <path d="M0 13 L0 -36 M0 13 L-11 -34 M0 13 L11 -34 M0 13 L-21 -28 M0 13 L21 -28 M0 13 L-29 -16 M0 13 L29 -16"/>
+          <path d="M-10 13 L-14 22 L14 22 L10 13"/>
+        </g>
+        <circle cx="100" cy="72" r="5" fill="#fbf7ef" opacity=".95"/>
+      </svg>
+    </button>
+  </div>
+  <div class="env-hint">Tap the seal to open</div>
+</div>
+
+<div class="bubbles" id="bubbles" aria-hidden="true"></div>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="deco deco-tl"><div class="deco-shell crop" data-crop="0,0,300,222"></div><div class="deco-strand crop" data-crop="0,222,190,190"></div></div>
+    <div class="deco deco-star crop" data-crop="789,40,235,215"></div>
+    <div class="deco deco-coral-l crop" data-crop="0,480,165,620"></div>
+    <div class="deco deco-coral-r crop" data-crop="894,400,130,720"></div>
+
+    <div class="hero-text">
+      <div class="invited reveal">You’re invited to</div>
+      <div class="rule reveal d1" style="margin:12px auto 0;width:70%"><svg class="shell-mini" viewBox="0 0 40 28"><use href="#shell"/></svg></div>
+      <h1 class="reveal d1">Baby Shower</h1>
+      <div class="rule reveal d2" style="margin:4px auto 14px;width:78%"><svg class="heart" viewBox="0 0 24 22"><use href="#heart"/></svg></div>
+      <p class="lead reveal d2">Join us in celebrating the<br>upcoming arrival of our little one!</p>
+      <div class="rule reveal d3" style="margin:14px auto 6px;width:70%"><svg class="shell-mini" viewBox="0 0 40 28"><use href="#shell"/></svg></div>
+      <div class="names reveal d3">Sangeet <span class="amp">&amp;</span> Ankush</div>
+      <p class="tagline reveal d4">as we welcome a new chapter<br>filled with love, laughter and tiny toes.</p>
+      <div class="rule reveal d4" style="margin:16px auto 10px;width:88%"><svg class="heart" viewBox="0 0 24 22"><use href="#heart"/></svg></div>
+      <div class="facts reveal d4">
+        <div><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13h2M11 13h2M14.5 13h2M7.5 16.5h2M11 16.5h2"/></svg><span>Date</span><b>6<sup>th</sup> Jan, 2027</b></div>
+        <i></i><div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg><span>Time</span><b>3 PM</b></div>
+        <i></i><div><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Venue</span><b>Clubhouse Cafe</b></div>
+      </div>
+    </div>
+
+    <div class="hero-bottom crop" data-crop="0,1116,1024,420"></div>
+    <a class="scroll-cue" href="#date">Scroll<span></span></a>
+  </section>
+
+  <!-- ================= SCRATCH DATE ================= -->
+  <section id="date">
+    <div class="subtitle reveal">A pearl of a day</div>
+    <h2 class="title reveal d1">Save the Date</h2>
+    <div class="rule reveal d1"><svg class="shell-mini" viewBox="0 0 40 28"><use href="#shell"/></svg></div>
+
+    <div class="scratch-wrap reveal d2">
+      <div class="scratch-inner">
+        <div class="date-reveal">
+          <div class="dow">Wednesday</div>
+          <div class="day">6<sup>th</sup></div>
+          <div class="month">January</div>
+          <div class="year">2027</div>
+          <div class="time">3 o’clock in the afternoon</div>
+        </div>
+        <canvas id="scratch" aria-label="Scratch card: scratch to reveal the date"></canvas>
+      </div>
+      <svg class="scratch-frame" id="pearlFrame" aria-hidden="true"></svg>
+    </div>
+    <p class="scratch-note" id="scratchNote">Scratch the pearl to reveal the date</p>
+  </section>
+
+  <!-- ================= COUNTDOWN ================= -->
+  <section id="countdown" style="padding-top:30px">
+    <h2 class="title reveal">Countdown</h2>
+    <div class="subtitle reveal d1">Until we celebrate our little one</div>
+    <div class="countdown reveal d2" id="cd">
+      <div class="cd"><b id="cdD">00</b><small>Days</small></div>
+      <div class="cd"><b id="cdH">00</b><small>Hours</small></div>
+      <div class="cd"><b id="cdM">00</b><small>Mins</small></div>
+      <div class="cd"><b id="cdS">00</b><small>Secs</small></div>
+    </div>
+    <div class="cd-done" id="cdDone">The celebration has begun!</div>
+  </section>
+
+  <!-- ================= VENUE ================= -->
+  <section id="venue">
+    <h2 class="title reveal">The Venue</h2>
+    <div class="subtitle reveal d1">Where we’ll celebrate</div>
+    <div class="venue-card reveal d2">
+      <svg class="shell-mini" viewBox="0 0 40 28" style="width:52px;height:36px;margin:0 auto"><use href="#shell"/></svg>
+      <div class="venue-name" id="venueName">Clubhouse Cafe</div>
+      <div class="venue-addr" id="venueAddr"></div>
+      <div class="venue-when">Wed · 6 Jan 2027 · 3 PM</div>
+      <div class="btns">
+        <button class="btn btn-solid" id="calBtn" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          Add to calendar
+        </button>
+        <div class="cal-menu" id="calMenu">
+          <a id="gcal" target="_blank" rel="noopener">Google Calendar</a>
+          <button id="icsBtn" type="button">Apple / Outlook (.ics)</button>
+        </div>
+        <a class="btn btn-line" id="dirBtn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          Get directions
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCHEDULE ================= -->
+  <section id="schedule" style="padding-top:30px">
+    <h2 class="title reveal">Celebration</h2>
+    <div class="subtitle reveal d1">Wednesday, 6th January 2027</div>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq" style="padding-top:30px">
+    <h2 class="title reveal">Good to Know</h2>
+    <div class="subtitle reveal d1">A few little details</div>
+    <div class="faq reveal d2" id="faqList"></div>
+  </section>
+
+  <!-- ================= RSVP ================= -->
+  <section id="rsvp">
+    <h2 class="title reveal">Join our celebration</h2>
+    <div class="subtitle reveal d1" id="rsvpBy">Kindly respond</div>
+    <div class="rsvp-card reveal d2">
+      <form id="rsvpForm" novalidate>
+        <div class="field">
+          <label class="lbl" for="fName">Full name</label>
+          <input type="text" id="fName" name="name" autocomplete="name" maxlength="120">
+        </div>
+        <fieldset class="field">
+          <legend class="lbl">Will you be attending?</legend>
+          <label class="radio"><input type="radio" name="attend" value="yes"><i></i><span>Joyfully Accept</span></label>
+          <label class="radio"><input type="radio" name="attend" value="no"><i></i><span>Regretfully Decline</span></label>
+        </fieldset>
+        <div class="field">
+          <label class="lbl" for="fMsg">Message (optional)</label>
+          <textarea id="fMsg" name="message" maxlength="1000"></textarea>
+        </div>
+        <div class="form-err" id="formErr" role="alert"></div>
+        <button class="btn btn-solid" type="submit" id="rsvpSubmit">Send RSVP</button>
+      </form>
+      <div class="thanks" id="thanks" aria-live="polite">
+        <svg class="shell-mini" viewBox="0 0 40 28" style="width:52px;height:36px;margin:0 auto 6px;display:block"><use href="#shell"/></svg>
+        <div class="script" id="thanksTitle">Thank you!</div>
+        <p id="thanksMsg"></p>
+        <button type="button" id="rsvpAgain">Change my response</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KEEPSAKE ================= -->
+  <section class="keepsake" id="card" style="padding-top:30px">
+    <h2 class="title reveal">Your Invitation</h2>
+    <div class="subtitle reveal d1">Keep it, share it</div>
+    <img class="reveal d2" src="assets/invite-card.jpg" alt="Baby shower invitation card for Sangeet and Ankush: Wednesday 6th January 2027, 3 PM, Clubhouse Cafe" loading="lazy">
+    <div class="btns reveal d3">
+      <a class="btn btn-line" href="assets/invite-card.jpg" download="Sangeet-Ankush-Baby-Shower-Invite.jpg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>Save card
+      </a>
+      <button class="btn btn-line" id="shareBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg><span id="shareLbl">Share</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="rule reveal"><svg class="heart" viewBox="0 0 24 22"><use href="#heart"/></svg></div>
+    <p class="with reveal">Your presence will make our celebration<br>even more special!</p>
+    <div class="names reveal d1">Sangeet &amp; Ankush</div>
+    <p class="caps reveal d2" id="contactLine" style="margin-top:10px"></p>
+    <div class="footer-art crop" data-crop="0,1116,1024,420"></div>
+  </footer>
+</main>
+
+<button class="music off" id="musicBtn" aria-label="Play music" aria-pressed="false">
+  <span class="bars"><i></i><i></i><i></i></span>
+</button>
+
+<!-- shared SVG symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="pearlG" cx="35%" cy="30%" r="70%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".45" stop-color="#f6efe2"/>
+      <stop offset=".85" stop-color="#dccdb1"/>
+      <stop offset="1" stop-color="#c9b48f"/>
+    </radialGradient>
+    <linearGradient id="shellG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffaf1"/>
+      <stop offset="1" stop-color="#e5d3b3"/>
+    </linearGradient>
+  </defs>
+  <symbol id="shell" viewBox="0 0 40 28">
+    <path d="M4 18C4 8 11 2 20 2s16 6 16 16c-5 3-10 4-16 4S9 21 4 18z" fill="url(#shellG)" stroke="#c3a066" stroke-width=".9"/>
+    <path d="M20 22V3M20 22l-5-19M20 22l5-19M20 22 10 5M20 22 30 5M20 22 6 10M20 22l14-12" stroke="#c3a066" stroke-width=".7" fill="none" opacity=".8"/>
+    <path d="M16 22l-1.5 3.5h11L24 22" fill="url(#shellG)" stroke="#c3a066" stroke-width=".9"/>
+    <circle cx="20" cy="15" r="3.2" fill="url(#pearlG)"/>
+  </symbol>
+  <symbol id="heart" viewBox="0 0 24 22">
+    <path d="M12 20s-9-5.6-9-12A5 5 0 0 1 12 5a5 5 0 0 1 9 3c0 6.4-9 12-9 12z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  </symbol>
+</svg>
+
+<script>
+/* =========================================================
+   EDIT YOUR DETAILS HERE
+   ========================================================= */
+const CONFIG = {
+  title: "Sangeet & Ankush's Baby Shower",
+  // Event start and end (India Standard Time, +05:30). Change the offset if needed.
+  start: "2027-01-06T15:00:00+05:30",
+  end:   "2027-01-06T18:00:00+05:30",
+  venueName: "Clubhouse Cafe",
+  venueAddress: "",                 // e.g. "Tower B, Green Meadows, Sector 21, Gurugram"
+  mapsQuery: "Clubhouse Cafe",      // what Google Maps searches for (address works best)
+  // Where RSVPs are sent. Leave empty until the backend is ready: until then responses are
+  // only remembered on the guest's own device. When set, each RSVP is POSTed here as JSON:
+  // { name, attending: "yes"|"no", message, submittedAt, page }
+  rsvpEndpoint: "",
+  rsvpBy: "Kindly respond by 30th December 2026",
+  contact: "",                      // e.g. "For any questions · +91 98765 43210"
+  schedule: [
+    { time: "3:00 PM", what: "Baby Shower Celebration", desc: "Blessings, laughter and sweet treats as we celebrate our little one." }
+  ],
+  faq: [
+    { q: "Is there a dress code?", a: "Come dressed in soft ocean hues: whites, creams, pearls, sea blues and pastels. Comfortable and pretty is perfect!" },
+    { q: "Can I bring the little ones?", a: "Of course! Little guests are always welcome at a celebration of little ones." }
+  ]
+};
+/* ========================================================= */
+
+const $ = s => document.querySelector(s);
+const IMG_W = 1024, IMG_H = 1536;
+
+/* ---------- artwork crops ---------- */
+function layoutCrops(){
+  document.querySelectorAll('.crop').forEach(el=>{
+    const [x,y,w,h] = el.dataset.crop.split(',').map(Number);
+    const bw = el.clientWidth;
+    if(!bw) return;
+    const s = bw / w;
+    el.style.backgroundSize = `${IMG_W*s}px ${IMG_H*s}px`;
+    el.style.backgroundPosition = `${-x*s}px ${-y*s}px`;
+    if(!getComputedStyle(el).aspectRatio || getComputedStyle(el).aspectRatio==='auto') el.style.height = (h*s)+'px';
+  });
+}
+window.addEventListener('resize', layoutCrops);
+
+/* ---------- bubbles ---------- */
+(function(){
+  const box = $('#bubbles');
+  const n = window.innerWidth < 600 ? 14 : 22;
+  for(let i=0;i<n;i++){
+    const b = document.createElement('span');
+    b.className='bubble';
+    const size = 6 + Math.random()*22;
+    b.style.width = b.style.height = size+'px';
+    b.style.left = (Math.random()*100)+'%';
+    b.style.animationDuration = (12 + Math.random()*16)+'s';
+    b.style.animationDelay = (-Math.random()*25)+'s';
+    box.appendChild(b);
+  }
+})();
+
+/* ---------- envelope ---------- */
+const env = $('#envelope');
+function openEnvelope(){
+  if(env.classList.contains('open')) return;
+  env.classList.add('open');
+  Music.start();
+  pearlBurst(window.innerWidth/2, window.innerHeight*0.62, 26);
+  setTimeout(()=>{
+    env.classList.add('gone');
+    document.body.classList.remove('locked');
+    window.scrollTo(0,0);
+    layoutCrops();
+    $('#musicBtn').classList.add('show');
+  }, 3300);
+}
+$('#seal').addEventListener('click', openEnvelope);
+
+/* ---------- reveal on scroll ---------- */
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.15});
+function watchReveals(){ document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el)); }
+
+/* ---------- pearl frame around scratch card ---------- */
+function drawPearlFrame(){
+  const svg = $('#pearlFrame');
+  const bb = svg.getBoundingClientRect(), W = bb.width, H = bb.height;
+  if(!W) return;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const cx=W/2, cy=H/2, rx=W/2-12, ry=H/2-12;
+  let out = `<ellipse cx="${cx}" cy="${cy}" rx="${rx+7}" ry="${ry+7}" fill="none" stroke="#c3a066" stroke-width="1" opacity=".7"/>
+             <ellipse cx="${cx}" cy="${cy}" rx="${rx-8}" ry="${ry-8}" fill="none" stroke="#c3a066" stroke-width=".8" opacity=".55"/>`;
+  // walk the ellipse by arc length so pearls are evenly spaced
+  const pts=[]; let prev=null, acc=0; const step=0.002*Math.PI;
+  const seg = 15; // spacing in px
+  for(let t=-Math.PI/2; t<1.5*Math.PI; t+=step){
+    const p=[cx+rx*Math.cos(t), cy+ry*Math.sin(t)];
+    if(prev){ acc+=Math.hypot(p[0]-prev[0],p[1]-prev[1]); }
+    if(!prev || acc>=seg){ pts.push(p); acc=0; }
+    prev=p;
+  }
+  pts.forEach((p,i)=>{
+    const r = (i%6===0) ? 6.2 : 4.6;
+    out += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" fill="url(#pearlG)" style="filter:drop-shadow(0 1px 1.2px rgba(120,95,50,.35))"/>`;
+  });
+  // shells at top and bottom
+  out += `<use href="#shell" x="${cx-26}" y="${cy-ry-24}" width="52" height="36"/>`;
+  out += `<use href="#shell" x="${cx-20}" y="${cy+ry-12}" width="40" height="28" transform="rotate(180 ${cx} ${cy+ry+2})"/>`;
+  svg.innerHTML = out;
+}
+
+/* ---------- scratch card ---------- */
+const Scratch = (()=>{
+  const cv = $('#scratch'), ctx = cv.getContext('2d', {willReadFrequently:true});
+  let done=false, drawing=false, last=null, dpr=1, moves=0;
+  function paint(){
+    const r = cv.getBoundingClientRect();
+    if(!r.width) return;
+    dpr = Math.min(window.devicePixelRatio||1, 2);
+    cv.width = r.width*dpr; cv.height = r.height*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const w=r.width,h=r.height;
+    const g = ctx.createLinearGradient(0,0,w,h);
+    g.addColorStop(0,'#eaf5f2'); g.addColorStop(.35,'#d3ebe6'); g.addColorStop(.55,'#f6efe3');
+    g.addColorStop(.75,'#cfe5e2'); g.addColorStop(1,'#e9dcc6');
+    ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+    const sh = ctx.createRadialGradient(w*.35,h*.28,5,w*.5,h*.5,w*.8);
+    sh.addColorStop(0,'rgba(255,255,255,.8)'); sh.addColorStop(.5,'rgba(255,255,255,.1)'); sh.addColorStop(1,'rgba(160,200,195,.25)');
+    ctx.fillStyle=sh; ctx.fillRect(0,0,w,h);
+    // glitter
+    for(let i=0;i<420;i++){
+      ctx.fillStyle = Math.random()<.5 ? 'rgba(255,255,255,.85)' : 'rgba(195,160,102,.45)';
+      const s = Math.random()*1.8+.4;
+      ctx.beginPath(); ctx.arc(Math.random()*w, Math.random()*h, s, 0, 7); ctx.fill();
+    }
+    ctx.fillStyle='#3e7378';
+    ctx.textAlign='center';
+    ctx.font = '500 13px Cinzel, serif';
+    if(ctx.letterSpacing!==undefined) ctx.letterSpacing='5px';
+    ctx.fillText('SCRATCH', w/2, h/2-6);
+    ctx.fillText('TO REVEAL', w/2, h/2+16);
+    ctx.font = '42px "Great Vibes", cursive';
+    if(ctx.letterSpacing!==undefined) ctx.letterSpacing='0px';
+    ctx.fillText('our day', w/2, h/2+70);
+    ctx.globalCompositeOperation='destination-out';
+  }
+  function pos(e){ const r=cv.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top]; }
+  function scratch(p){
+    ctx.lineCap='round'; ctx.lineJoin='round'; ctx.lineWidth=40;
+    ctx.beginPath();
+    if(last){ ctx.moveTo(last[0],last[1]); ctx.lineTo(p[0],p[1]); ctx.stroke(); }
+    ctx.arc(p[0],p[1],20,0,7); ctx.fill();
+    last=p;
+    if(++moves%8===0) check();
+  }
+  function check(){
+    const {width:w,height:h}=cv; const data=ctx.getImageData(0,0,w,h).data;
+    let clear=0,total=0;
+    for(let y=0;y<h;y+=10){ for(let x=0;x<w;x+=10){
+      // only count inside ellipse
+      const nx=(x-w/2)/(w/2), ny=(y-h/2)/(h/2); if(nx*nx+ny*ny>1) continue;
+      total++; if(data[(y*w+x)*4+3]<40) clear++;
+    }}
+    if(total && clear/total>0.5) finish();
+  }
+  function finish(){
+    if(done) return; done=true;
+    cv.classList.add('done');
+    $('#scratchNote').textContent='We can’t wait to celebrate with you!';
+    const r=cv.getBoundingClientRect();
+    pearlBurst(r.left+r.width/2, r.top+r.height/2, 34);
+    try{ localStorage.setItem('bs_scratched','1'); }catch(e){}
+  }
+  cv.addEventListener('pointerdown',e=>{ if(done) return; e.preventDefault(); drawing=true; last=null; cv.setPointerCapture(e.pointerId); scratch(pos(e)); });
+  cv.addEventListener('pointermove',e=>{ if(drawing&&!done) scratch(pos(e)); });
+  ['pointerup','pointercancel','pointerleave'].forEach(t=>cv.addEventListener(t,()=>{ drawing=false; last=null; if(!done) check(); }));
+  return { init(){ paint(); }, repaint(){ if(!done){ ctx.globalCompositeOperation='source-over'; paint(); } } };
+})();
+
+/* ---------- pearl burst ---------- */
+function pearlBurst(x,y,n){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for(let i=0;i<n;i++){
+    const p=document.createElement('span'); p.className='burst';
+    const s=6+Math.random()*12; p.style.width=p.style.height=s+'px';
+    p.style.left=x+'px'; p.style.top=y+'px';
+    document.body.appendChild(p);
+    const a=Math.random()*Math.PI*2, d=80+Math.random()*170;
+    p.animate([
+      {transform:'translate(-50%,-50%) scale(.4)',opacity:1},
+      {transform:`translate(calc(-50% + ${Math.cos(a)*d}px), calc(-50% + ${Math.sin(a)*d+60}px)) scale(1)`,opacity:0}
+    ],{duration:1200+Math.random()*700,easing:'cubic-bezier(.15,.7,.3,1)'}).onfinish=()=>p.remove();
+  }
+}
+
+/* ---------- countdown ---------- */
+(function(){
+  const t0 = new Date(CONFIG.start).getTime();
+  const pad=n=>String(n).padStart(2,'0');
+  function tick(){
+    let d = t0 - Date.now();
+    if(d<=0){ $('#cd').style.display='none'; $('#cdDone').style.display='block'; return; }
+    const days=Math.floor(d/864e5); d-=days*864e5;
+    const h=Math.floor(d/36e5); d-=h*36e5;
+    const m=Math.floor(d/6e4); d-=m*6e4;
+    $('#cdD').textContent=pad(days); $('#cdH').textContent=pad(h);
+    $('#cdM').textContent=pad(m); $('#cdS').textContent=pad(Math.floor(d/1e3));
+    setTimeout(tick, 1000 - (Date.now()%1000));
+  }
+  tick();
+})();
+
+/* ---------- venue / calendar ---------- */
+(function(){
+  if(CONFIG.venueAddress) $('#venueAddr').textContent = CONFIG.venueAddress;
+  $('#venueName').textContent = CONFIG.venueName;
+  const q = encodeURIComponent(CONFIG.venueAddress ? `${CONFIG.venueName}, ${CONFIG.venueAddress}` : CONFIG.mapsQuery);
+  $('#dirBtn').href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+  const fmt = iso => new Date(iso).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const S=fmt(CONFIG.start), E=fmt(CONFIG.end);
+  const loc = CONFIG.venueAddress ? `${CONFIG.venueName}, ${CONFIG.venueAddress}` : CONFIG.venueName;
+  const details = "Join us in celebrating the upcoming arrival of our little one! " + location.href.split('#')[0];
+  $('#gcal').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(CONFIG.title)}&dates=${S}/${E}&location=${encodeURIComponent(loc)}&details=${encodeURIComponent(details)}`;
+  $('#calBtn').addEventListener('click',()=>{
+    const m=$('#calMenu'); m.classList.toggle('show');
+    $('#calBtn').setAttribute('aria-expanded', m.classList.contains('show'));
+  });
+  $('#icsBtn').addEventListener('click',()=>{
+    const esc=s=>s.replace(/[,;\\]/g,m=>'\\'+m);
+    const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BabyShower//Invite//EN','BEGIN:VEVENT',
+      `UID:babyshower-sangeet-ankush-20270106@invite`,`DTSTAMP:${fmt(new Date().toISOString())}`,
+      `DTSTART:${S}`,`DTEND:${E}`,`SUMMARY:${esc(CONFIG.title)}`,`LOCATION:${esc(loc)}`,`DESCRIPTION:${esc(details)}`,
+      'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Baby shower tomorrow!','END:VALARM',
+      'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+    a.download='Sangeet-Ankush-Baby-Shower.ics'; a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  });
+})();
+
+/* ---------- schedule + faq + misc text ---------- */
+(function(){
+  $('#timeline').innerHTML = CONFIG.schedule.map((s,i)=>`
+    <div class="t-item reveal d${Math.min(i+2,4)}">
+      <div class="t-pearl"></div>
+      <div class="t-time">${s.time}</div>
+      <div class="t-what">${s.what}</div>
+      ${s.desc?`<div class="t-desc">${s.desc}</div>`:''}
+    </div>`).join('');
+  $('#faqList').innerHTML = CONFIG.faq.map((f,i)=>`
+    <details ${i===0?'open':''}><summary>${f.q}</summary><p>${f.a}</p></details>`).join('');
+  $('#rsvpBy').textContent = CONFIG.rsvpBy;
+  if(CONFIG.contact) $('#contactLine').textContent = CONFIG.contact; else $('#contactLine').remove();
+})();
+
+/* ---------- RSVP ---------- */
+(function(){
+  const form=$('#rsvpForm'), btn=$('#rsvpSubmit'), err=$('#formErr');
+  form.querySelectorAll('input[name=attend]').forEach(r=>r.addEventListener('change',()=>{ err.textContent=''; }));
+  function showThanks(d){
+    form.style.display='none'; $('#thanks').classList.add('show');
+    const first = d.name.split(' ')[0];
+    if(d.attending==='yes'){
+      $('#thanksTitle').textContent='See you there!';
+      $('#thanksMsg').textContent=`Thank you, ${first}. We’re so happy you’ll be celebrating with us.`;
+    } else {
+      $('#thanksTitle').textContent='We’ll miss you';
+      $('#thanksMsg').textContent=`Thank you for letting us know, ${first}. We’ll be thinking of you.`;
+    }
+  }
+  async function send(d){
+    if(!CONFIG.rsvpEndpoint) return; // backend not connected yet
+    // text/plain avoids a CORS preflight, so this works with Google Apps Script, Formspree, Workers, etc.
+    const res = await fetch(CONFIG.rsvpEndpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+  }
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const name=$('#fName').value.trim();
+    const attending=(form.querySelector('input[name=attend]:checked')||{}).value;
+    if(!name){ err.textContent='Please enter your full name.'; $('#fName').focus(); return; }
+    if(!attending){ err.textContent='Please let us know if you’ll be attending.'; return; }
+    const d={name,attending,message:$('#fMsg').value.trim(),submittedAt:new Date().toISOString(),page:location.href.split('#')[0]};
+    btn.disabled=true; btn.textContent='Sending…'; err.textContent='';
+    try{ await send(d); }
+    catch(x){ btn.disabled=false; btn.textContent='Send RSVP'; err.textContent='Sorry, that didn’t go through. Please check your connection and try again.'; return; }
+    btn.disabled=false; btn.textContent='Send RSVP';
+    try{ localStorage.setItem('bs_rsvp', JSON.stringify(d)); }catch(x){}
+    showThanks(d);
+    if(attending==='yes'){ const r=$('#thanks').getBoundingClientRect(); pearlBurst(r.left+r.width/2, r.top+30, 30); }
+  });
+  $('#rsvpAgain').onclick=()=>{ $('#thanks').classList.remove('show'); form.style.display=''; };
+  try{ const saved=JSON.parse(localStorage.getItem('bs_rsvp')||'null'); if(saved&&saved.name&&saved.attending){
+    $('#fName').value=saved.name; $('#fMsg').value=saved.message||'';
+    const r=form.querySelector(`input[name=attend][value=${saved.attending}]`); if(r) r.checked=true;
+    showThanks(saved);
+  } }catch(x){}
+})();
+
+/* ---------- share ---------- */
+(function(){
+  const btn=$('#shareBtn');
+  btn.onclick=async()=>{
+    const data={title:"Sangeet & Ankush's Baby Shower",text:"You're invited to Sangeet & Ankush's Baby Shower 🐚 Wed, 6th Jan 2027 · 3 PM · Clubhouse Cafe",url:location.href.split('#')[0]};
+    if(navigator.share){ try{ await navigator.share(data); }catch(e){} return; }
+    try{ await navigator.clipboard.writeText(data.url); $('#shareLbl').textContent='Link copied'; setTimeout(()=>$('#shareLbl').textContent='Share',2000); }
+    catch(e){ window.open(`https://wa.me/?text=${encodeURIComponent(data.text+' '+data.url)}`,'_blank'); }
+  };
+})();
+
+/* ---------- Music: a soft music-box lullaby (Brahms, public domain) + ocean waves ---------- */
+const Music = (()=>{
+  let ac, master, playing=false, timer, nextT=0, idx=0, wavesGain;
+  const N = {C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25};
+  const tune = [
+    ['E4',.5],['E4',.5],['G4',2],['E4',.5],['E4',.5],['G4',2],
+    ['E4',.5],['G4',.5],['C5',1],['B4',1.5],['A4',.5],['A4',1],['G4',1],
+    ['D4',.5],['E4',.5],['F4',1],['D4',1],['D4',.5],['E4',.5],['F4',2],
+    ['D4',.5],['F4',.5],['B4',1],['A4',1],['G4',1],['B4',1],['C5',2],
+    ['C4',.5],['C4',.5],['C5',2],['A4',.5],['F4',.5],['G4',2],
+    ['E4',.5],['C4',.5],['F4',1],['G4',1],['A4',1],['G4',2],
+    ['C4',.5],['C4',.5],['C5',2],['A4',.5],['F4',.5],['G4',2],
+    ['E4',.5],['C4',.5],['F4',1],['E4',1],['D4',1],['C4',3],[null,3]
+  ];
+  const BEAT=.5;
+  function ensure(){
+    if(ac) return;
+    ac = new (window.AudioContext||window.webkitAudioContext)();
+    master = ac.createGain(); master.gain.value=0;
+    // simple echo for a dreamy music-box room
+    const delay=ac.createDelay(); delay.delayTime.value=.28;
+    const fb=ac.createGain(); fb.gain.value=.32;
+    const lp=ac.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=2600;
+    delay.connect(fb); fb.connect(lp); lp.connect(delay);
+    master.connect(ac.destination); master.connect(delay); delay.connect(ac.destination);
+    // ocean waves: filtered noise with slow swell
+    const len=ac.sampleRate*4, buf=ac.createBuffer(1,len,ac.sampleRate), ch=buf.getChannelData(0);
+    let b=0; for(let i=0;i<len;i++){ b=(b+0.02*(Math.random()*2-1))/1.02; ch[i]=b*3.2; }
+    const src=ac.createBufferSource(); src.buffer=buf; src.loop=true;
+    const wf=ac.createBiquadFilter(); wf.type='lowpass'; wf.frequency.value=700;
+    wavesGain=ac.createGain(); wavesGain.gain.value=.0;
+    const lfo=ac.createOscillator(); lfo.frequency.value=.11;
+    const lfoAmt=ac.createGain(); lfoAmt.gain.value=.05;
+    lfo.connect(lfoAmt); lfoAmt.connect(wavesGain.gain);
+    src.connect(wf); wf.connect(wavesGain); wavesGain.connect(master);
+    src.start(); lfo.start();
+  }
+  function note(freq,t,dur){
+    [[1,.22],[2,.06],[4.2,.025]].forEach(([m,v])=>{
+      const o=ac.createOscillator(), g=ac.createGain();
+      o.type='sine'; o.frequency.value=freq*m*2; // up an octave: tinkly music box
+      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.008);
+      g.gain.exponentialRampToValueAtTime(.0005,t+Math.max(1.2,dur*2.2)/m);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t+2.8);
+    });
+  }
+  function schedule(){
+    while(nextT < ac.currentTime + .6){
+      const [n,beats]=tune[idx];
+      if(n) note(N[n], nextT, beats*BEAT);
+      nextT += beats*BEAT; idx=(idx+1)%tune.length;
+    }
+    timer=setTimeout(schedule,150);
+  }
+  function play(){
+    ensure(); ac.resume(); playing=true;
+    master.gain.cancelScheduledValues(ac.currentTime);
+    master.gain.setTargetAtTime(.55,ac.currentTime,.6);
+    wavesGain.gain.setTargetAtTime(.06,ac.currentTime,1);
+    nextT=Math.max(nextT, ac.currentTime+.1); schedule();
+    const b=$('#musicBtn'); b.classList.remove('off'); b.setAttribute('aria-pressed','true'); b.setAttribute('aria-label','Pause music');
+  }
+  function pause(){
+    playing=false; clearTimeout(timer);
+    master.gain.setTargetAtTime(0,ac.currentTime,.3);
+    const b=$('#musicBtn'); b.classList.add('off'); b.setAttribute('aria-pressed','false'); b.setAttribute('aria-label','Play music');
+  }
+  $('#musicBtn').addEventListener('click',()=> playing?pause():play());
+  document.addEventListener('visibilitychange',()=>{ if(!ac) return; if(document.hidden) ac.suspend(); else if(playing) ac.resume(); });
+  return { start(){ try{ play(); }catch(e){} } };
+})();
+
+/* ---------- boot ---------- */
+function boot(){
+  layoutCrops(); drawPearlFrame(); Scratch.init(); watchReveals();
+}
+window.addEventListener('load', boot);
+document.fonts && document.fonts.ready.then(()=>{ Scratch.repaint(); });
+let rT; window.addEventListener('resize',()=>{ clearTimeout(rT); rT=setTimeout(()=>{ drawPearlFrame(); Scratch.repaint(); },200); });
+</script>
+</body>
+</html>
