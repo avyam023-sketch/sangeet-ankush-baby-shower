@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#cfe6e3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Parisienne&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#f8f1e4;
@@ -25,7 +25,7 @@
     --gold-soft:#dcc59a;
     --pearl:#fbf7ef;
     --col:560px;
-    --script:"Great Vibes", cursive;
+    --script:"Parisienne", cursive;
     --serif:"Cormorant Garamond", Georgia, serif;
     --caps:"Cinzel", "Cormorant Garamond", serif;
   }
@@ -77,14 +77,9 @@
   }
   .envelope.gone{opacity:0;visibility:hidden}
   .env-wrap{position:absolute;left:50%;top:62%;width:min(88vw,440px);aspect-ratio:1.42;transform:translate(-50%,-50%);perspective:1400px;
-    transition:transform 1.2s cubic-bezier(.3,.7,.2,1) .4s}
-  .envelope.open .env-wrap{transform:translate(-50%,-38%)}
+    transition:transform 1s cubic-bezier(.3,.7,.2,1) .5s}
+  .envelope.open .env-wrap{transform:translate(-50%,-44%) scale(.96)}
   .env-back{position:absolute;inset:0;border-radius:6px;background:linear-gradient(180deg,#9fcac4,#b7d9d3);box-shadow:0 24px 50px rgba(40,95,95,.28)}
-  .env-holder{position:absolute;left:5%;right:5%;bottom:4%;height:92%;overflow:hidden;z-index:2;
-    transition:height 1.5s cubic-bezier(.25,.8,.25,1) .75s}
-  .envelope.open .env-holder{height:235%}
-  .env-card{position:absolute;left:0;right:0;top:0;aspect-ratio:2/3;border-radius:4px;
-    background:url("assets/invite-card.jpg") center/cover;box-shadow:0 -4px 18px rgba(40,90,95,.18)}
   .env-pocket{position:absolute;inset:0;z-index:3;border-radius:6px;pointer-events:none;
     background:
       linear-gradient(155deg,transparent 49.6%,rgba(255,255,255,.35) 50%,transparent 51.5%),
@@ -104,7 +99,7 @@
   .envelope.open .env-flap-shadow{opacity:0}
   .seal{
     position:absolute;left:50%;top:60%;z-index:6;width:clamp(96px,24vw,128px);aspect-ratio:1;
-    transform:translate(-50%,-50%);transition:transform .5s ease, opacity .4s ease;
+    transform:translate(-50%,-50%);transition:transform .5s ease, opacity .4s ease;touch-action:manipulation;
     filter:drop-shadow(0 6px 10px rgba(30,80,85,.35));
     -webkit-tap-highlight-color:transparent;
   }
@@ -176,7 +171,7 @@
     -webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s ease-in-out infinite}
   @keyframes sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
   .hero .lead{font-size:clamp(17px,4.6vw,21px);line-height:1.35;margin-top:4px}
-  .hero .names{white-space:nowrap;font-family:var(--script);font-size:clamp(40px,11.2vw,64px);line-height:1.05;margin:.1em 0 .05em}
+  .hero .names{white-space:nowrap;font-family:var(--script);font-size:clamp(34px,9.8vw,60px);line-height:1.05;margin:.1em 0 .05em}
   .hero .names .amp{font-size:.8em;padding:0 .08em}
   .facts{display:grid;grid-template-columns:1fr 1px .8fr 1px 1.2fr;align-items:start;width:100%;max-width:440px;gap:0 10px}
   .facts::before{display:none}
@@ -187,10 +182,62 @@
   .facts sup{font-size:.6em}
   .facts i{align-self:stretch;background:rgba(47,98,104,.35);margin:6px 0}
   .hero .tagline{font-size:clamp(16px,4.3vw,20px);line-height:1.35}
-  .scroll-cue{position:absolute;left:50%;bottom:14px;z-index:3;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;
-    font-family:var(--caps);font-size:10px;letter-spacing:.3em;color:#fff;text-shadow:0 1px 4px rgba(30,80,85,.6)}
-  .scroll-cue span{width:1px;height:26px;background:linear-gradient(#fff,transparent);animation:drip 2s ease-in-out infinite}
-  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+  .scroll-cue{margin:26px auto 6px;display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--ink);
+    transition:opacity .5s ease;-webkit-tap-highlight-color:transparent}
+  .scroll-cue small{font-family:var(--caps);font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-soft)}
+  .scroll-cue .pearl-btn{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 34% 28%,#fff 0 12%,#f7f0e3 38%,#e2d4ba 80%,#cdb993);
+    box-shadow:0 8px 16px rgba(120,100,60,.22), inset -3px -5px 10px rgba(160,130,80,.2);
+    animation:hop 1.9s cubic-bezier(.3,0,.3,1) infinite}
+  .scroll-cue .pearl-btn svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .scroll-cue .shadow{width:30px;height:6px;border-radius:50%;background:rgba(47,98,104,.18);margin-top:-2px;animation:hopShadow 1.9s cubic-bezier(.3,0,.3,1) infinite}
+  .scroll-cue.hide{opacity:0;pointer-events:none}
+  @keyframes hop{
+    0%,60%,100%{transform:translateY(0) scale(1,1)}
+    8%{transform:translateY(2px) scale(1.08,.92)}
+    24%{transform:translateY(-18px) scale(.96,1.05)}
+    40%{transform:translateY(0) scale(1.06,.94)}
+    48%{transform:translateY(-6px) scale(1,1)}
+    56%{transform:translateY(0)}
+  }
+  @keyframes hopShadow{0%,60%,100%{transform:scale(1);opacity:1}24%{transform:scale(.6);opacity:.45}48%{transform:scale(.85);opacity:.8}}
+
+  /* ---------- Hero card ---------- */
+  .hero-card{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 18px 14px;position:relative;z-index:1}
+  .hc-frame{position:relative;width:min(100%,430px,calc((100svh - 170px) * 2 / 3))}
+  .hc-frame::before{content:"";position:absolute;inset:-10px;border-radius:16px;border:1px solid var(--gold-soft);opacity:.7}
+  .hc-img{width:100%;border-radius:10px;box-shadow:0 18px 44px rgba(50,100,105,.28);opacity:0;transform:translateY(24px) scale(.95)}
+  body.opened .hc-img{animation:cardIn 1.2s cubic-bezier(.2,.8,.2,1) forwards}
+  body.opened .hc-frame{animation:floaty 7s ease-in-out 1.2s infinite}
+  @keyframes cardIn{to{opacity:1;transform:none}}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .hc-shimmer{position:absolute;inset:0;border-radius:10px;pointer-events:none;overflow:hidden}
+  .hc-shimmer::after{content:"";position:absolute;top:-20%;bottom:-20%;width:40%;left:-60%;transform:skewX(-18deg);
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent)}
+  body.opened .hc-shimmer::after{animation:shine 6s ease-in-out 2.2s infinite}
+  @keyframes shine{0%{left:-60%}30%,100%{left:130%}}
+
+  /* ---------- Baby quotes ---------- */
+  .quotes{padding-top:40px}
+  .quote-stage{position:relative;max-width:420px;margin:22px auto 0;min-height:170px}
+  .quote{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    opacity:0;transform:translateY(14px);transition:opacity .9s ease, transform .9s ease;pointer-events:none}
+  .quote.on{opacity:1;transform:none;pointer-events:auto}
+  .quote p{font-family:var(--serif);font-style:italic;font-size:clamp(21px,5.6vw,25px);line-height:1.4;color:var(--ink)}
+  .quote p::before,.quote p::after{font-family:var(--script);font-style:normal;color:var(--gold);font-size:1.5em;line-height:0;position:relative;top:.25em}
+  .quote p::before{content:"\201C";margin-right:4px}
+  .quote p::after{content:"\201D";margin-left:4px}
+  .quote-dots{display:flex;justify-content:center;gap:10px;margin-top:14px}
+  .quote-dots button{width:10px;height:10px;border-radius:50%;padding:0;background:rgba(47,98,104,.2);transition:all .3s}
+  .quote-dots button.on{background:radial-gradient(circle at 35% 30%,#fff,#e9dfcc 55%,#c3a066);transform:scale(1.35)}
+
+  /* ---------- Drifting shells ---------- */
+  .drift{position:absolute;bottom:-70px;pointer-events:none;opacity:0;animation:driftUp linear infinite;filter:drop-shadow(0 3px 4px rgba(120,95,50,.18))}
+  .drift svg{display:block;width:100%;height:100%;animation:sway 5s ease-in-out infinite}
+  @keyframes driftUp{0%{transform:translateY(0) rotate(0deg);opacity:0}8%{opacity:.75}88%{opacity:.6}100%{transform:translateY(-112vh) rotate(var(--spin,180deg));opacity:0}}
+  @keyframes sway{0%,100%{transform:translateX(-14px) rotate(-10deg)}50%{transform:translateX(14px) rotate(10deg)}}
+  .rule .shell-mini,.venue-card .shell-mini{animation:shellRock 4.5s ease-in-out infinite;transform-origin:50% 90%}
+  @keyframes shellRock{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg) translateY(-2px)}}
 
   /* ---------- Scratch reveal ---------- */
   .scratch-wrap{user-select:none;-webkit-user-select:none;position:relative;width:min(300px,76vw);aspect-ratio:3/4;margin:30px auto 10px}
@@ -291,7 +338,7 @@
 
   /* ---------- Footer ---------- */
   footer{position:relative;z-index:1;text-align:center;padding:40px 24px 0}
-  footer .names{font-family:var(--script);font-size:clamp(40px,11vw,56px);line-height:1.1;white-space:nowrap;word-spacing:.08em}
+  footer .names{font-family:var(--script);font-size:clamp(34px,9.6vw,52px);line-height:1.1;white-space:nowrap;word-spacing:.08em}
   footer .with{font-style:italic;color:var(--ink-soft)}
   .footer-art{width:calc(100% + 48px);margin:18px -24px 0;aspect-ratio:1024/420;
     -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%);mask-image:linear-gradient(180deg,transparent 0,#000 16%)}
@@ -317,6 +364,7 @@
     .hero-text{padding-top:90px;padding-bottom:40px}
   }
   @media (prefers-reduced-motion:reduce){
+    .hc-img{opacity:1;transform:none}
     *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
     .reveal{opacity:1;transform:none}
   }
@@ -329,7 +377,6 @@
   <div class="env-to"><small>A little invitation for you</small>Sangeet &amp; Ankush<div class="pearls"><i></i><i></i><i></i><i></i><i></i></div></div>
   <div class="env-wrap">
     <div class="env-back"></div>
-    <div class="env-holder"><div class="env-card" aria-hidden="true"></div></div>
     <div class="env-pocket"></div>
     <div class="env-flap-shadow"></div>
     <div class="env-flap"></div>
@@ -368,31 +415,16 @@
 <main id="main">
 
   <!-- ================= HERO ================= -->
-  <section class="hero" id="top">
-    <div class="deco deco-tl"><div class="deco-shell crop" data-crop="0,0,300,222"></div><div class="deco-strand crop" data-crop="0,222,190,190"></div></div>
-    <div class="deco deco-star crop" data-crop="789,40,235,215"></div>
-    <div class="deco deco-coral-l crop" data-crop="0,480,165,620"></div>
-    <div class="deco deco-coral-r crop" data-crop="894,400,130,720"></div>
-
-    <div class="hero-text">
-      <div class="invited reveal">You’re invited to</div>
-      <div class="rule reveal d1" style="margin:12px auto 0;width:70%"><svg class="shell-mini" viewBox="0 0 40 28"><use href="#shell"/></svg></div>
-      <h1 class="reveal d1">Baby Shower</h1>
-      <div class="rule reveal d2" style="margin:4px auto 14px;width:78%"><svg class="heart" viewBox="0 0 24 22"><use href="#heart"/></svg></div>
-      <p class="lead reveal d2">Join us in celebrating the<br>upcoming arrival of our little one!</p>
-      <div class="rule reveal d3" style="margin:14px auto 6px;width:70%"><svg class="shell-mini" viewBox="0 0 40 28"><use href="#shell"/></svg></div>
-      <div class="names reveal d3">Sangeet <span class="amp">&amp;</span> Ankush</div>
-      <p class="tagline reveal d4">as we welcome a new chapter<br>filled with love, laughter and tiny toes.</p>
-      <div class="rule reveal d4" style="margin:16px auto 10px;width:88%"><svg class="heart" viewBox="0 0 24 22"><use href="#heart"/></svg></div>
-      <div class="facts reveal d4">
-        <div><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13h2M11 13h2M14.5 13h2M7.5 16.5h2M11 16.5h2"/></svg><span>Date</span><b>6<sup>th</sup> Jan, 2027</b></div>
-        <i></i><div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg><span>Time</span><b>3 PM</b></div>
-        <i></i><div><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Venue</span><b>Clubhouse Cafe</b></div>
-      </div>
+  <section class="hero-card" id="top">
+    <div class="hc-frame">
+      <img class="hc-img" src="assets/invite-card.jpg" alt="You're invited to Sangeet and Ankush's Baby Shower: Wednesday 6th January 2027, 3 PM, Clubhouse Cafe">
+      <span class="hc-shimmer" aria-hidden="true"></span>
     </div>
-
-    <div class="hero-bottom crop" data-crop="0,1116,1024,420"></div>
-    <a class="scroll-cue" href="#date">Scroll<span></span></a>
+    <a class="scroll-cue" id="scrollCue" href="#date" aria-label="Scroll down for details">
+      <small>Scroll down</small>
+      <span class="pearl-btn"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+      <span class="shadow"></span>
+    </a>
   </section>
 
   <!-- ================= SCRATCH DATE ================= -->
@@ -428,6 +460,14 @@
       <div class="cd"><b id="cdS">00</b><small>Secs</small></div>
     </div>
     <div class="cd-done" id="cdDone">The celebration has begun!</div>
+  </section>
+
+  <!-- ================= QUOTES ================= -->
+  <section class="quotes" id="quotes">
+    <h2 class="title reveal">Little Words of Love</h2>
+    <div class="rule reveal d1"><svg class="shell-mini" viewBox="0 0 40 28"><use href="#shell"/></svg></div>
+    <div class="quote-stage reveal d2" id="quoteStage" aria-live="polite"></div>
+    <div class="quote-dots reveal d2" id="quoteDots"></div>
   </section>
 
   <!-- ================= VENUE ================= -->
@@ -550,6 +590,10 @@
     <path d="M16 22l-1.5 3.5h11L24 22" fill="url(#shellG)" stroke="#c3a066" stroke-width=".9"/>
     <circle cx="20" cy="15" r="3.2" fill="url(#pearlG)"/>
   </symbol>
+  <symbol id="starfish" viewBox="0 0 40 40">
+    <path d="M20 3c1.6 0 2.4 6.6 4 9.2 1.7 2.5 8 3.4 8.5 5 .5 1.5-4.6 4.6-5.6 7.6-.9 2.9 1.6 9 .3 10s-5.8-3.5-7.2-3.5-5.9 4.5-7.2 3.5 1.2-7.1.3-10c-1-3-6.1-6.1-5.6-7.6.5-1.6 6.8-2.5 8.5-5C17.6 9.6 18.4 3 20 3z" fill="#f3e4c6" stroke="#c9a56a" stroke-width="1.1" stroke-linejoin="round"/>
+    <g fill="#d9bf8e"><circle cx="20" cy="9" r=".9"/><circle cx="20" cy="14" r=".9"/><circle cx="27" cy="17.5" r=".9"/><circle cx="13" cy="17.5" r=".9"/><circle cx="25" cy="27" r=".9"/><circle cx="15" cy="27" r=".9"/><circle cx="20" cy="20" r="1.2"/></g>
+  </symbol>
   <symbol id="heart" viewBox="0 0 24 22">
     <path d="M12 20s-9-5.6-9-12A5 5 0 0 1 12 5a5 5 0 0 1 9 3c0 6.4-9 12-9 12z" fill="none" stroke="currentColor" stroke-width="1.5"/>
   </symbol>
@@ -565,8 +609,8 @@ const CONFIG = {
   start: "2027-01-06T15:00:00+05:30",
   end:   "2027-01-06T18:00:00+05:30",
   venueName: "Clubhouse Cafe",
-  venueAddress: "",                 // e.g. "Tower B, Green Meadows, Sector 21, Gurugram"
-  mapsQuery: "Clubhouse Cafe",      // what Google Maps searches for (address works best)
+  venueAddress: "Clubhouse Gardens & Banquets, next to Ivy Hospital, Raja Sansi Road, Amritsar, Punjab 143101",
+  mapsUrl: "https://maps.app.goo.gl/KcXYPwVET11c2Zf89",   // the "Get directions" button opens this
   // Where RSVPs are sent. Leave empty until the backend is ready: until then responses are
   // only remembered on the guest's own device. When set, each RSVP is POSTed here as JSON:
   // { name, attending: "yes"|"no", message, submittedAt, page }
@@ -575,6 +619,14 @@ const CONFIG = {
   contact: "",                      // e.g. "For any questions · +91 98765 43210"
   schedule: [
     { time: "3:00 PM", what: "Baby Shower Celebration", desc: "Blessings, laughter and sweet treats as we celebrate our little one." }
+  ],
+  quotes: [
+    "Tiny hands, tiny feet, a little love that makes our world complete.",
+    "Like a pearl within its shell, our little one is a treasure we already love so well.",
+    "Ten little fingers, ten little toes, and a heart full of love that grows and grows.",
+    "The ocean holds a million treasures, but none as precious as you.",
+    "A baby is a little piece of heaven, washed ashore into our hearts.",
+    "Every wave brings us closer to the day we finally hold you."
   ],
   faq: [
     { q: "Is there a dress code?", a: "Come dressed in soft ocean hues: whites, creams, pearls, sea blues and pastels. Comfortable and pretty is perfect!" },
@@ -620,18 +672,53 @@ window.addEventListener('resize', layoutCrops);
 const env = $('#envelope');
 function openEnvelope(){
   if(env.classList.contains('open')) return;
+  window.scrollTo(0,0);
   env.classList.add('open');
   Music.start();
   pearlBurst(window.innerWidth/2, window.innerHeight*0.62, 26);
   setTimeout(()=>{
     env.classList.add('gone');
+    document.body.classList.add('opened');
     document.body.classList.remove('locked');
     window.scrollTo(0,0);
     layoutCrops();
     $('#musicBtn').classList.add('show');
-  }, 3300);
+  }, 1500);
 }
 $('#seal').addEventListener('click', openEnvelope);
+
+/* ---------- drifting shells & starfish ---------- */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box=$('#bubbles'), n=window.innerWidth<600?6:9;
+  for(let i=0;i<n;i++){
+    const d=document.createElement('span'); d.className='drift';
+    const star=i%3===2, size=(star?22:26)+Math.random()*16;
+    d.style.width=size+'px'; d.style.height=(star?size:size*.7)+'px';
+    d.style.left=(4+Math.random()*90)+'%';
+    d.style.animationDuration=(22+Math.random()*16)+'s';
+    d.style.animationDelay=(-Math.random()*30)+'s';
+    d.style.setProperty('--spin',(Math.random()<.5?-1:1)*(90+Math.random()*180)+'deg');
+    d.innerHTML=star?'<svg viewBox="0 0 40 40"><use href="#starfish"/></svg>':'<svg viewBox="0 0 40 28"><use href="#shell"/></svg>';
+    d.firstChild.style.animationDelay=(-Math.random()*5)+'s';
+    box.appendChild(d);
+  }
+})();
+
+/* ---------- baby quotes ---------- */
+(function(){
+  const stage=$('#quoteStage'), dots=$('#quoteDots'); let i=0, t;
+  stage.innerHTML=CONFIG.quotes.map((q,k)=>`<div class="quote${k?'':' on'}"><p>${q}</p></div>`).join('');
+  dots.innerHTML=CONFIG.quotes.map((_,k)=>`<button type="button" aria-label="Quote ${k+1}"${k?'':' class="on"'}></button>`).join('');
+  const qs=stage.children, ds=dots.children;
+  function show(n){ qs[i].classList.remove('on'); ds[i].classList.remove('on'); i=(n+qs.length)%qs.length; qs[i].classList.add('on'); ds[i].classList.add('on'); }
+  function loop(){ clearInterval(t); if(!matchMedia('(prefers-reduced-motion: reduce)').matches) t=setInterval(()=>show(i+1),5500); }
+  [...ds].forEach((b,k)=>b.addEventListener('click',()=>{ show(k); loop(); }));
+  loop();
+})();
+
+/* ---------- scroll cue ---------- */
+window.addEventListener('scroll',()=>{ $('#scrollCue').classList.toggle('hide', window.scrollY > 80); },{passive:true});
 
 /* ---------- reveal on scroll ---------- */
 const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.15});
@@ -695,7 +782,7 @@ const Scratch = (()=>{
     if(ctx.letterSpacing!==undefined) ctx.letterSpacing='5px';
     ctx.fillText('SCRATCH', w/2, h/2-6);
     ctx.fillText('TO REVEAL', w/2, h/2+16);
-    ctx.font = '42px "Great Vibes", cursive';
+    ctx.font = '38px Parisienne, cursive';
     if(ctx.letterSpacing!==undefined) ctx.letterSpacing='0px';
     ctx.fillText('our day', w/2, h/2+70);
     ctx.globalCompositeOperation='destination-out';
@@ -725,6 +812,7 @@ const Scratch = (()=>{
     $('#scratchNote').textContent='We can’t wait to celebrate with you!';
     const r=cv.getBoundingClientRect();
     pearlBurst(r.left+r.width/2, r.top+r.height/2, 34);
+    shellBurst(r.left+r.width/2, r.top+r.height/2, 10);
     try{ localStorage.setItem('bs_scratched','1'); }catch(e){}
   }
   cv.addEventListener('pointerdown',e=>{ if(done) return; e.preventDefault(); drawing=true; last=null; cv.setPointerCapture(e.pointerId); scratch(pos(e)); });
@@ -749,6 +837,21 @@ function pearlBurst(x,y,n){
   }
 }
 
+function shellBurst(x,y,n){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for(let i=0;i<n;i++){
+    const el=document.createElement('span'); const star=i%2;
+    el.style.cssText=`position:fixed;left:${x}px;top:${y}px;width:30px;height:${star?30:21}px;z-index:60;pointer-events:none`;
+    el.innerHTML=star?'<svg viewBox="0 0 40 40" width="100%" height="100%"><use href="#starfish"/></svg>':'<svg viewBox="0 0 40 28" width="100%" height="100%"><use href="#shell"/></svg>';
+    document.body.appendChild(el);
+    const a=-Math.PI/2+(Math.random()-.5)*Math.PI*1.4, d=110+Math.random()*120, r=(Math.random()-.5)*540;
+    el.animate([{transform:'translate(-50%,-50%) scale(.3) rotate(0deg)',opacity:1},
+                {transform:`translate(calc(-50% + ${Math.cos(a)*d}px), calc(-50% + ${Math.sin(a)*d}px)) scale(1) rotate(${r/2}deg)`,opacity:1,offset:.55},
+                {transform:`translate(calc(-50% + ${Math.cos(a)*d*1.1}px), calc(-50% + ${Math.sin(a)*d+140}px)) scale(.9) rotate(${r}deg)`,opacity:0}],
+               {duration:1700+Math.random()*600,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>el.remove();
+  }
+}
+
 /* ---------- countdown ---------- */
 (function(){
   const t0 = new Date(CONFIG.start).getTime();
@@ -770,8 +873,7 @@ function pearlBurst(x,y,n){
 (function(){
   if(CONFIG.venueAddress) $('#venueAddr').textContent = CONFIG.venueAddress;
   $('#venueName').textContent = CONFIG.venueName;
-  const q = encodeURIComponent(CONFIG.venueAddress ? `${CONFIG.venueName}, ${CONFIG.venueAddress}` : CONFIG.mapsQuery);
-  $('#dirBtn').href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+  $('#dirBtn').href = CONFIG.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONFIG.venueName+', '+CONFIG.venueAddress)}`;
   const fmt = iso => new Date(iso).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
   const S=fmt(CONFIG.start), E=fmt(CONFIG.end);
   const loc = CONFIG.venueAddress ? `${CONFIG.venueName}, ${CONFIG.venueAddress}` : CONFIG.venueName;
