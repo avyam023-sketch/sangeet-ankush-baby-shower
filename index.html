@@ -55,8 +55,7 @@
   .bubble{
     position:absolute;bottom:-60px;border-radius:50%;
     background:radial-gradient(circle at 32% 30%, rgba(255,255,255,.95) 0 8%, rgba(255,255,255,.35) 22%, rgba(190,225,221,.18) 55%, rgba(255,255,255,.45) 100%);
-    box-shadow:inset 0 0 6px rgba(255,255,255,.7), 0 0 8px rgba(160,205,200,.25);
-    animation:rise linear infinite;opacity:.0;
+    animation:rise linear infinite;opacity:0;will-change:transform,opacity;
   }
   @keyframes rise{
     0%{transform:translate(0,0) scale(.8);opacity:0}
@@ -125,8 +124,7 @@
   main::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;z-index:0;
     background:
       radial-gradient(circle at 20% 15%, rgba(255,255,255,.7), transparent 40%),
-      radial-gradient(circle at 80% 60%, rgba(255,255,255,.5), transparent 45%),
-      repeating-radial-gradient(circle at 50% 50%, rgba(195,160,102,.025) 0 1px, transparent 1px 4px)}
+      radial-gradient(circle at 80% 60%, rgba(255,255,255,.5), transparent 45%)}
   section{position:relative;z-index:1;padding:72px 28px;text-align:center}
 
   .script{font-family:var(--script);font-weight:400;line-height:1.1;color:var(--ink)}
@@ -170,8 +168,7 @@
   .hero .invited{font-family:var(--caps);letter-spacing:.34em;font-size:clamp(12px,3.2vw,15px);color:var(--ink)}
   .hero h1{font-family:var(--script);font-weight:400;font-size:clamp(50px,14vw,84px);line-height:1;margin:0 0 -.24em;white-space:nowrap;padding:.12em .22em .3em;
     background:linear-gradient(100deg,#2b5d63 0%,#3f7d82 40%,#7fb2ad 50%,#3f7d82 60%,#2b5d63 100%);background-size:250% 100%;
-    -webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s ease-in-out infinite}
-  @keyframes sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+    -webkit-background-clip:text;background-clip:text;color:transparent;background-position:50% 0}
   .hero .lead{font-size:clamp(17px,4.6vw,21px);line-height:1.35;margin-top:4px}
   .hero .names{white-space:nowrap;font-family:var(--script);font-size:clamp(34px,9.8vw,60px);line-height:1.05;margin:.1em 0 .05em}
   .hero .names .amp{font-size:.8em;padding:0 .08em}
@@ -219,8 +216,8 @@
   .quote-dots button.on{background:radial-gradient(circle at 35% 30%,#fff,#e9dfcc 55%,#c3a066);transform:scale(1.35)}
 
   /* ---------- Drifting shells ---------- */
-  .drift{position:absolute;bottom:-70px;pointer-events:none;opacity:0;animation:driftUp linear infinite;filter:drop-shadow(0 3px 4px rgba(120,95,50,.18))}
-  .drift svg{display:block;width:100%;height:100%;animation:sway 5s ease-in-out infinite}
+  .drift{position:absolute;bottom:-70px;pointer-events:none;opacity:0;animation:driftUp linear infinite;will-change:transform,opacity}
+  .drift svg{display:block;width:100%;height:100%;animation:sway 5s ease-in-out infinite;will-change:transform}
   @keyframes driftUp{0%{transform:translateY(0) rotate(0deg);opacity:0}8%{opacity:.75}88%{opacity:.6}100%{transform:translateY(-112vh) rotate(var(--spin,180deg));opacity:0}}
   @keyframes sway{0%,100%{transform:translateX(-14px) rotate(-10deg)}50%{transform:translateX(14px) rotate(10deg)}}
   .rule .shell-mini,.venue-card .shell-mini{animation:shellRock 4.5s ease-in-out infinite;transform-origin:50% 90%}
@@ -281,43 +278,6 @@
   .t-pearl{width:14px;height:14px;border-radius:50%;margin:0 auto 12px;
     background:radial-gradient(circle at 35% 30%,#fff,#efe5d3 60%,#d6c6a8);box-shadow:0 2px 4px rgba(120,100,60,.3)}
 
-  /* ---------- FAQ ---------- */
-  .faq{max-width:420px;margin:26px auto 0;text-align:left}
-  .faq details{border-bottom:1px solid rgba(195,160,102,.45);padding:16px 4px}
-  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:20px;font-weight:500}
-  .faq summary::-webkit-details-marker{display:none}
-  .faq summary::after{content:"+";font-family:var(--serif);font-size:26px;line-height:1;color:var(--gold);transition:transform .3s}
-  .faq details[open] summary::after{transform:rotate(45deg)}
-  .faq p{color:var(--ink-soft);margin-top:8px;font-size:18px}
-
-  /* ---------- RSVP ---------- */
-  .rsvp-card{max-width:420px;margin:28px auto 0;padding:30px 24px;border-radius:22px;text-align:left;
-    background:rgba(255,255,255,.62);border:1px solid var(--gold-soft);box-shadow:0 10px 30px rgba(60,110,110,.12)}
-  .field{margin-bottom:20px}
-  .field label.lbl{display:block;font-family:var(--caps);font-size:11px;letter-spacing:.25em;color:var(--ink-soft);margin-bottom:8px}
-  .field input[type=text],.field textarea,.field select{width:100%;font:inherit;font-size:19px;color:var(--ink);background:transparent;
-    border:0;border-bottom:1px solid rgba(47,98,104,.35);padding:6px 2px;outline:none;border-radius:0;transition:border-color .2s}
-  .field textarea{resize:vertical;min-height:70px;border:1px solid rgba(47,98,104,.25);border-radius:10px;padding:10px}
-  .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--ink)}
-  fieldset.field{border:0;padding:0;min-width:0}
-  legend.lbl{display:block;font-family:var(--caps);font-size:11px;letter-spacing:.25em;color:var(--ink-soft);margin-bottom:10px;padding:0}
-  .radio{display:flex;align-items:center;gap:12px;padding:8px 2px;cursor:pointer;font-size:19px}
-  .radio input{position:absolute;opacity:0;pointer-events:none}
-  .radio i{width:22px;height:22px;flex:none;border-radius:50%;border:1.5px solid rgba(47,98,104,.5);display:grid;place-items:center;transition:border-color .2s}
-  .radio i::after{content:"";width:12px;height:12px;border-radius:50%;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1);
-    background:radial-gradient(circle at 35% 30%,#fff,#e9dfcc 55%,#c3a066)}
-  .radio input:checked + i{border-color:var(--ink)}
-  .radio input:checked + i::after{transform:scale(1)}
-  .radio input:focus-visible + i{outline:2px solid var(--gold);outline-offset:3px}
-  .rsvp-card .btn[disabled]{opacity:.7;cursor:wait}
-  .form-err{color:#a4553f;font-size:16px;min-height:1.2em;margin:-6px 0 10px}
-  .rsvp-card .btn{width:100%}
-  .thanks{display:none;text-align:center;padding:10px 0}
-  .thanks.show{display:block}
-  .thanks .script{font-size:44px}
-  .thanks p{color:var(--ink-soft);margin-top:8px}
-  .thanks button{margin-top:16px;font-size:16px;text-decoration:underline;text-underline-offset:4px;color:var(--ink-soft)}
-
   /* ---------- Card keepsake ---------- */
   .keepsake img{width:min(100%,380px);margin:26px auto 0;border-radius:8px;box-shadow:0 16px 40px rgba(50,100,105,.25);transform:rotate(-1.2deg)}
   .keepsake .btns{max-width:380px;margin:26px auto 0;flex-direction:row}
@@ -332,7 +292,7 @@
 
   /* ---------- Music button ---------- */
   .music{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:50px;height:50px;border-radius:50%;
-    background:rgba(47,98,104,.88);color:#fdf8ee;display:none;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(30,70,75,.35);backdrop-filter:blur(4px)}
+    background:rgba(47,98,104,.88);color:#fdf8ee;display:none;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(30,70,75,.35)}
   .music.show{display:flex}
   .music svg{width:22px;height:22px}
   .music .bars{display:flex;gap:3px;align-items:flex-end;height:18px}
@@ -346,9 +306,62 @@
     background:radial-gradient(circle at 35% 30%,#fff,#f1e8d8 55%,#cdbb98)}
 
   @media (min-width:600px){
-    main{margin:28px auto;border-radius:6px}
+    main{margin:28px auto;border-radius:8px}
     .hero{min-height:auto;aspect-ratio:auto}
     .hero-text{padding-top:90px;padding-bottom:40px}
+  }
+  /* ---------- Desktop: a wide page with side-by-side sections ---------- */
+  @media (min-width:960px){
+    :root{--col:1180px}
+    main{margin:36px auto;border-radius:14px}
+    section{padding:84px 64px}
+    .row{display:grid;grid-template-columns:1fr 1fr;align-items:center;position:relative}
+    .row::before{content:"";position:absolute;left:50%;top:14%;bottom:14%;width:1px;
+      background:linear-gradient(180deg,transparent,var(--gold-soft) 25%,var(--gold-soft) 75%,transparent)}
+    .row>section{padding:84px 48px!important}
+    .title{font-size:66px}
+    .subtitle{font-size:12.5px}
+
+    /* hero */
+    .hero{min-height:100vh;aspect-ratio:auto}
+    .hero-text{padding:70px 12% 350px}
+    .deco-tl{width:min(28%,300px)}
+    .deco-star{width:min(20%,230px)}
+    .hero h1{font-size:106px}
+    .hero .invited{font-size:16px}
+    .hero .lead{font-size:24px}
+    .hero .names{font-size:70px}
+    .hero .tagline{font-size:22px}
+    .hero-bottom,.footer-art{position:absolute;left:50%;bottom:0;width:min(100%,820px);transform:translateX(-50%);margin:0;
+      -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;
+      mask-image:linear-gradient(180deg,transparent 0,#000 18%),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
+    .hero .rule{max-width:520px}
+
+    /* save the date + countdown, venue + schedule */
+    .scratch-wrap{width:300px}
+    .countdown{max-width:460px;gap:16px}
+    .cd small{font-size:10px}
+    .venue-card{max-width:430px}
+    .timeline{max-width:440px}
+    .t-time{font-size:38px}
+    .t-desc{font-size:19px}
+
+    /* quotes */
+    .quotes{padding:90px 120px}
+    .quote-stage{max-width:820px;min-height:150px}
+    .quote p{font-size:34px}
+
+    /* keepsake: card left, words right */
+    .keepsake{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto auto auto 1fr;column-gap:80px;text-align:left;padding:90px 110px!important}
+    .keepsake img{grid-column:1;grid-row:1 / 6;width:380px;margin:0}
+    .keepsake .title{grid-column:2;grid-row:2;margin:0;line-height:1.3}
+    .keepsake .subtitle{grid-column:2;grid-row:3;margin-top:8px}
+    .keepsake .btns{grid-column:2;grid-row:4;margin:30px 0 0;max-width:440px}
+
+    /* footer */
+    footer{padding:70px 24px 380px}
+    footer .names{font-size:72px}
+    footer .with{font-size:22px}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
@@ -414,7 +427,7 @@
       <div class="rule reveal d3" style="margin:14px auto 6px;width:70%"><svg class="shell-mini" viewBox="0 0 40 28"><use href="#shell"/></svg></div>
       <div class="names reveal d3">Sangeet <span class="amp">&amp;</span> Ankush</div>
       <p class="tagline reveal d4">A little pearl is on the way…</p>
-      <a class="scroll-cue reveal d4" id="scrollCue" href="#date" aria-label="Scroll down for the date, venue and RSVP">
+      <a class="scroll-cue reveal d4" id="scrollCue" href="#date" aria-label="Scroll down for the date and venue">
         <small>Scroll down to discover</small>
         <span class="pearl-btn"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
         <span class="shadow"></span>
@@ -424,6 +437,7 @@
     <div class="hero-bottom crop" data-crop="0,1116,1024,420"></div>
   </section>
 
+  <div class="row">
   <!-- ================= SCRATCH DATE ================= -->
   <section id="date">
     <div class="subtitle reveal">A pearl of a day</div>
@@ -459,6 +473,8 @@
     <div class="cd-done" id="cdDone">The celebration has begun!</div>
   </section>
 
+  </div>
+
   <!-- ================= QUOTES ================= -->
   <section class="quotes" id="quotes">
     <h2 class="title reveal">Little Words of Love</h2>
@@ -467,6 +483,7 @@
     <div class="quote-dots reveal d2" id="quoteDots"></div>
   </section>
 
+  <div class="row">
   <!-- ================= VENUE ================= -->
   <section id="venue">
     <h2 class="title reveal">The Venue</h2>
@@ -500,43 +517,7 @@
     <div class="timeline" id="timeline"></div>
   </section>
 
-  <!-- ================= FAQ ================= -->
-  <section id="faq" style="padding-top:30px">
-    <h2 class="title reveal">Good to Know</h2>
-    <div class="subtitle reveal d1">A few little details</div>
-    <div class="faq reveal d2" id="faqList"></div>
-  </section>
-
-  <!-- ================= RSVP ================= -->
-  <section id="rsvp">
-    <h2 class="title reveal">Join our celebration</h2>
-    <div class="subtitle reveal d1" id="rsvpBy">Kindly respond</div>
-    <div class="rsvp-card reveal d2">
-      <form id="rsvpForm" novalidate>
-        <div class="field">
-          <label class="lbl" for="fName">Full name</label>
-          <input type="text" id="fName" name="name" autocomplete="name" maxlength="120">
-        </div>
-        <fieldset class="field">
-          <legend class="lbl">Will you be attending?</legend>
-          <label class="radio"><input type="radio" name="attend" value="yes"><i></i><span>Joyfully Accept</span></label>
-          <label class="radio"><input type="radio" name="attend" value="no"><i></i><span>Regretfully Decline</span></label>
-        </fieldset>
-        <div class="field">
-          <label class="lbl" for="fMsg">Message (optional)</label>
-          <textarea id="fMsg" name="message" maxlength="1000"></textarea>
-        </div>
-        <div class="form-err" id="formErr" role="alert"></div>
-        <button class="btn btn-solid" type="submit" id="rsvpSubmit">Send RSVP</button>
-      </form>
-      <div class="thanks" id="thanks" aria-live="polite">
-        <svg class="shell-mini" viewBox="0 0 40 28" style="width:52px;height:36px;margin:0 auto 6px;display:block"><use href="#shell"/></svg>
-        <div class="script" id="thanksTitle">Thank you!</div>
-        <p id="thanksMsg"></p>
-        <button type="button" id="rsvpAgain">Change my response</button>
-      </div>
-    </div>
-  </section>
+  </div>
 
   <!-- ================= KEEPSAKE ================= -->
   <section class="keepsake" id="card" style="padding-top:30px">
@@ -608,11 +589,6 @@ const CONFIG = {
   venueName: "Clubhouse Cafe",
   venueAddress: "Clubhouse Gardens & Banquets, next to Ivy Hospital, Raja Sansi Road, Amritsar, Punjab 143101",
   mapsUrl: "https://maps.app.goo.gl/KcXYPwVET11c2Zf89",   // the "Get directions" button opens this
-  // Where RSVPs are sent. Leave empty until the backend is ready: until then responses are
-  // only remembered on the guest's own device. When set, each RSVP is POSTed here as JSON:
-  // { name, attending: "yes"|"no", message, submittedAt, page }
-  rsvpEndpoint: "",
-  rsvpBy: "Kindly respond by 30th December 2026",
   contact: "",                      // e.g. "For any questions · +91 98765 43210"
   schedule: [
     { time: "3:00 PM", what: "Baby Shower Celebration", desc: "Blessings, laughter and sweet treats as we celebrate our little one." }
@@ -624,10 +600,6 @@ const CONFIG = {
     "The ocean holds a million treasures, but none as precious as you.",
     "A baby is a little piece of heaven, washed ashore into our hearts.",
     "Every wave brings us closer to the day we finally hold you."
-  ],
-  faq: [
-    { q: "Is there a dress code?", a: "Come dressed in soft ocean hues: whites, creams, pearls, sea blues and pastels. Comfortable and pretty is perfect!" },
-    { q: "Can I bring the little ones?", a: "Of course! Little guests are always welcome at a celebration of little ones." }
   ]
 };
 /* ========================================================= */
@@ -652,7 +624,7 @@ window.addEventListener('resize', layoutCrops);
 /* ---------- bubbles ---------- */
 (function(){
   const box = $('#bubbles');
-  const n = window.innerWidth < 600 ? 14 : 22;
+  const n = window.innerWidth < 600 ? 8 : 14;
   for(let i=0;i<n;i++){
     const b = document.createElement('span');
     b.className='bubble';
@@ -687,7 +659,7 @@ $('#seal').addEventListener('click', openEnvelope);
 /* ---------- drifting shells & starfish ---------- */
 (function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const box=$('#bubbles'), n=window.innerWidth<600?6:9;
+  const box=$('#bubbles'), n=window.innerWidth<600?4:7;
   for(let i=0;i<n;i++){
     const d=document.createElement('span'); d.className='drift';
     const star=i%3===2, size=(star?22:26)+Math.random()*16;
@@ -715,7 +687,9 @@ $('#seal').addEventListener('click', openEnvelope);
 })();
 
 /* ---------- scroll cue ---------- */
-window.addEventListener('scroll',()=>{ $('#scrollCue').classList.toggle('hide', window.scrollY > 80); },{passive:true});
+(function(){ let ticking=false, hidden=false; const cue=$('#scrollCue');
+  window.addEventListener('scroll',()=>{ if(ticking) return; ticking=true; requestAnimationFrame(()=>{ ticking=false;
+    const h=window.scrollY>80; if(h!==hidden){ hidden=h; cue.classList.toggle('hide',h); } }); },{passive:true}); })();
 
 /* ---------- reveal on scroll ---------- */
 const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.15});
@@ -741,7 +715,7 @@ function drawPearlFrame(){
   }
   pts.forEach((p,i)=>{
     const r = (i%6===0) ? 6.2 : 4.6;
-    out += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" fill="url(#pearlG)" style="filter:drop-shadow(0 1px 1.2px rgba(120,95,50,.35))"/>`;
+    out += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" fill="url(#pearlG)" stroke="rgba(150,120,70,.35)" stroke-width=".6"/>`;
   });
   // shells at top and bottom
   out += `<use href="#shell" x="${cx-26}" y="${cy-ry-24}" width="52" height="36"/>`;
@@ -894,7 +868,7 @@ function shellBurst(x,y,n){
   });
 })();
 
-/* ---------- schedule + faq + misc text ---------- */
+/* ---------- schedule + misc text ---------- */
 (function(){
   $('#timeline').innerHTML = CONFIG.schedule.map((s,i)=>`
     <div class="t-item reveal d${Math.min(i+2,4)}">
@@ -903,54 +877,7 @@ function shellBurst(x,y,n){
       <div class="t-what">${s.what}</div>
       ${s.desc?`<div class="t-desc">${s.desc}</div>`:''}
     </div>`).join('');
-  $('#faqList').innerHTML = CONFIG.faq.map((f,i)=>`
-    <details ${i===0?'open':''}><summary>${f.q}</summary><p>${f.a}</p></details>`).join('');
-  $('#rsvpBy').textContent = CONFIG.rsvpBy;
   if(CONFIG.contact) $('#contactLine').textContent = CONFIG.contact; else $('#contactLine').remove();
-})();
-
-/* ---------- RSVP ---------- */
-(function(){
-  const form=$('#rsvpForm'), btn=$('#rsvpSubmit'), err=$('#formErr');
-  form.querySelectorAll('input[name=attend]').forEach(r=>r.addEventListener('change',()=>{ err.textContent=''; }));
-  function showThanks(d){
-    form.style.display='none'; $('#thanks').classList.add('show');
-    const first = d.name.split(' ')[0];
-    if(d.attending==='yes'){
-      $('#thanksTitle').textContent='See you there!';
-      $('#thanksMsg').textContent=`Thank you, ${first}. We’re so happy you’ll be celebrating with us.`;
-    } else {
-      $('#thanksTitle').textContent='We’ll miss you';
-      $('#thanksMsg').textContent=`Thank you for letting us know, ${first}. We’ll be thinking of you.`;
-    }
-  }
-  async function send(d){
-    if(!CONFIG.rsvpEndpoint) return; // backend not connected yet
-    // text/plain avoids a CORS preflight, so this works with Google Apps Script, Formspree, Workers, etc.
-    const res = await fetch(CONFIG.rsvpEndpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
-    if(!res.ok) throw new Error('HTTP '+res.status);
-  }
-  form.addEventListener('submit',async e=>{
-    e.preventDefault();
-    const name=$('#fName').value.trim();
-    const attending=(form.querySelector('input[name=attend]:checked')||{}).value;
-    if(!name){ err.textContent='Please enter your full name.'; $('#fName').focus(); return; }
-    if(!attending){ err.textContent='Please let us know if you’ll be attending.'; return; }
-    const d={name,attending,message:$('#fMsg').value.trim(),submittedAt:new Date().toISOString(),page:location.href.split('#')[0]};
-    btn.disabled=true; btn.textContent='Sending…'; err.textContent='';
-    try{ await send(d); }
-    catch(x){ btn.disabled=false; btn.textContent='Send RSVP'; err.textContent='Sorry, that didn’t go through. Please check your connection and try again.'; return; }
-    btn.disabled=false; btn.textContent='Send RSVP';
-    try{ localStorage.setItem('bs_rsvp', JSON.stringify(d)); }catch(x){}
-    showThanks(d);
-    if(attending==='yes'){ const r=$('#thanks').getBoundingClientRect(); pearlBurst(r.left+r.width/2, r.top+30, 30); }
-  });
-  $('#rsvpAgain').onclick=()=>{ $('#thanks').classList.remove('show'); form.style.display=''; };
-  try{ const saved=JSON.parse(localStorage.getItem('bs_rsvp')||'null'); if(saved&&saved.name&&saved.attending){
-    $('#fName').value=saved.name; $('#fMsg').value=saved.message||'';
-    const r=form.querySelector(`input[name=attend][value=${saved.attending}]`); if(r) r.checked=true;
-    showThanks(saved);
-  } }catch(x){}
 })();
 
 /* ---------- share ---------- */
